@@ -61,7 +61,7 @@ In 1873 Shanks wrote that the 1853 value had an error, which he had "detected qu
 
 ## Where the slips fall
 
-The preface of the 1853 book, dated February 1853, gives pi to 527 places. A note dated April 1853 says the values were extended to 607 and 609 places while the book was in the press. William Rutherford had checked the first 441. Every slip listed here lies past place 530, in the 1853 extension or in the 1873 one.
+The preface of the 1853 book, dated February 1853, gives pi to 527 places. A note dated April 1853 says the values were extended to 607 and 609 places while the book was in the press. William Rutherford had checked the first 441. Every slip listed here lies past place 530, in the 1853 extension or in the 1873 one. D. F. Ferguson pointed out in 1946 that Shanks's value goes wrong at about the place where his first published value ended.
 
 ## What Shanks said about his own errors
 
@@ -73,7 +73,7 @@ The same note reprints pi with two new wrong digits: place 326 (3 for 2) and pla
 
 - This gives the size and place of each slip. It does not show what Shanks's hand did.
 - The digits have been compared with page 319 of the 1873 paper and with the end of the values on pages 86 and 87 of the 1853 book. The copy used here until Dec 24, 2026 had 11 for 22 at places 452 and 453, which changed no result. Place 75 (7 for 8) is a misprint in the 1873 paper, as Shanks himself said that October; the book has it right.
-- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's 1946 note has not been read.
+- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's letter to Nature (March 1946) gives no cause. His note in the Mathematical Gazette that year has not been read.
 - The 1947 report was read through a tool that extracts and summarises text, not from the page images. The figures quoted here were checked by calculation.
 
 ## Sources
@@ -84,3 +84,5 @@ The same note reprints pi with two new wrong digits: place 326 (3 for 2) and pla
 - William Shanks, "Contributions to Mathematics" (1853), [archive.org](https://archive.org/details/contributionsto00shangoog).
 - William Shanks, "On the Extension of the Numerical Value of pi", Proceedings of the Royal Society 21 (1873), 318-319, [doi.org](https://doi.org/10.1098/rspl.1872.0066).
 - William Shanks, "On certain Discrepancies in the published numerical value of pi", Proceedings of the Royal Society 22 (1873), 45-46, [doi.org](https://doi.org/10.1098/rspl.1873.0010).
+- D. F. Ferguson, "Value of pi", Nature 157 (16 March 1946), 342.
+- Not read: D. F. Ferguson, "Evaluation of pi. Are Shanks' figures correct?", Mathematical Gazette, note 1889 (1946).
