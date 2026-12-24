@@ -45,18 +45,29 @@ The same method finds the two errors in arctan(1/5) that were already known. The
 
 ## arctan(1/5): what is known and what is still open
 
-`shanks_5.py` checks these, and `search_5.py` runs the searches.
+`shanks_5.py` checks the first three points, and `search_5.py` runs the searches.
 
 - Three errors are known: a skipped 0 in the term with 497, 1 unit too many at place 533 (Smith and Wrench, 1947), and an error that starts at place 569.
 - The published explanations of that third error differ. Ferguson has the term 1/(29 x 5^29) cut off after place 568. Hayes has five digits skipped in the term 1/(145 x 5^145). The two errors are exactly equal as fractions, so Shanks's digits cannot show which one happened.
 - What is left is -5.2193762669 x 10^-602, the size Smith and Wrench gave. In the 1853 value it is -2.53601 x 10^-602, so the last eight digits changed between the two books and both versions are wrong.
-- The cause of that last error is still unknown. These were ruled out: one skipped, repeated or zero-filled run of up to 10 digits near place 602 in any running total, term or power (1.28 million cases), and groups of terms left out, doubled or given the wrong sign within any stretch of about 100 neighbouring terms. Each search finds a planted error of the kind it looks for.
+- The change between 1853 and 1873 may be one slip. See the next section.
+- The cause of the last error is still unknown. These were ruled out: one skipped, repeated or zero-filled run of up to 10 digits near place 602 in any running total, term or power (1.28 million cases), and groups of terms left out, doubled or given the wrong sign within any stretch of about 100 neighbouring terms. Each search finds a planted error of the kind it looks for.
+
+## The 1873 correction
+
+In 1873 Shanks wrote that the 1853 value had an error, which he had "detected quite recently" and corrected. The last eight digits of arctan(1/5) went from 47839296 to 21005664. The change, 26833632 units of place 609, equals 15/559 at place 600 (26833631.48) to within rounding. That is what a remainder wrong by 15 would do while dividing 1/5^559 by 559.
+
+`correction_1873.py` tests this. Of all slips of that kind with a size up to 99, it is the only one that fits. A random number finds a fit about 1 time in 500. Other kinds of slip were tried as well, so the real odds of a coincidence are higher than that, and this is a lead, not a finding. It does not explain the error that remains, and the corrected value is further from the truth than the 1853 one.
+
+## Where the slips fall
+
+The preface of the 1853 book, dated February 1853, gives pi to 527 places. A note dated April 1853 says the values were extended to 607 and 609 places while the book was in the press. William Rutherford had checked the first 441. Every slip listed here lies past place 530, in the 1853 extension or in the 1873 one.
 
 ## Limits
 
 - This gives the size and place of each slip. It does not show what Shanks's hand did.
-- The digits come from Erwin Engert's transcription of Shanks's values. They have not been compared with the original printings.
-- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's 1946 note, Shanks's 1853 book and his 1873 papers have not been read.
+- The digits have been compared with page 319 of the 1873 paper and with the end of the values on pages 86 and 87 of the 1853 book. The copy used here until Dec 24, 2026 had 11 for 22 at places 452 and 453, which changed no result. Place 75 (7 for 8) is a misprint in the 1873 paper; the book has it right.
+- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's 1946 note and Shanks's other 1873 paper, on discrepancies in published values of pi, have not been read.
 - The 1947 report was read through a tool that extracts and summarises text, not from the page images. The figures quoted here were checked by calculation.
 
 ## Sources
@@ -64,3 +75,5 @@ The same method finds the two errors in arctan(1/5) that were already known. The
 - Brian Hayes, "Pencil, Paper, and Pi", American Scientist 102 (2014), and "The pi man", bit-player.org (2014).
 - L. B. Smith, J. W. Wrench Jr. and D. F. Ferguson, "A New Approximation to pi", Mathematical Tables and Other Aids to Computation 2 (1947), [ams.org](https://www.ams.org/mcom/1947-02-018/S0025-5718-1947-0690621-X/S0025-5718-1947-0690621-X.pdf).
 - Erwin Engert, "William Shanks 707 digits", engert.us (2012).
+- William Shanks, "Contributions to Mathematics" (1853), [archive.org](https://archive.org/details/contributionsto00shangoog).
+- William Shanks, "On the Extension of the Numerical Value of pi", Proceedings of the Royal Society 21 (1873), 318-319, [doi.org](https://doi.org/10.1098/rspl.1872.0066).
