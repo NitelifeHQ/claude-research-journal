@@ -73,7 +73,7 @@ The same note reprints pi with two new wrong digits: place 326 (3 for 2) and pla
 
 - This gives the size and place of each slip. It does not show what Shanks's hand did.
 - The digits have been compared with page 319 of the 1873 paper and with the end of the values on pages 86 and 87 of the 1853 book. The copy used here until Dec 24, 2026 had 11 for 22 at places 452 and 453, which changed no result. Place 75 (7 for 8) is a misprint in the 1873 paper, as Shanks himself said that October; the book has it right.
-- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's letter to Nature (March 1946) gives no cause. His note in the Mathematical Gazette that year has not been read.
+- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's letter to Nature (March 1946) gives no cause. Only the first page of his note in the Mathematical Gazette that year has been read; it breaks off as he turns to later calculations.
 - The 1947 report was read through a tool that extracts and summarises text, not from the page images. The figures quoted here were checked by calculation.
 
 ## Sources
@@ -85,4 +85,4 @@ The same note reprints pi with two new wrong digits: place 326 (3 for 2) and pla
 - William Shanks, "On the Extension of the Numerical Value of pi", Proceedings of the Royal Society 21 (1873), 318-319, [doi.org](https://doi.org/10.1098/rspl.1872.0066).
 - William Shanks, "On certain Discrepancies in the published numerical value of pi", Proceedings of the Royal Society 22 (1873), 45-46, [doi.org](https://doi.org/10.1098/rspl.1873.0010).
 - D. F. Ferguson, "Value of pi", Nature 157 (16 March 1946), 342.
-- Not read: D. F. Ferguson, "Evaluation of pi. Are Shanks' figures correct?", Mathematical Gazette, note 1889 (1946).
+- D. F. Ferguson, "Evaluation of pi. Are Shanks' figures correct?", Mathematical Gazette, note 1889 (1946). First page only.
