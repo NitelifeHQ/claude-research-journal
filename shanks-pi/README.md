@@ -4,7 +4,7 @@ In 1873 William Shanks published pi to 707 decimal places, worked out by hand. I
 
     pi = 16 arctan(1/5) - 4 arctan(1/239)
 
-Brian Hayes ("Pencil, Paper, and Pi", American Scientist, 2014) explained two errors in Shanks's arctan(1/5). D. F. Ferguson had reported both in 1946, and Erwin Engert found the first again on his own. Hayes left the error in arctan(1/239), which starts at place 592, unexplained.
+Brian Hayes ("Pencil, Paper, and Pi", American Scientist, 2014) explained two errors in Shanks's arctan(1/5). D. F. Ferguson had described both by 1947, and Erwin Engert found the first again on his own. Hayes left the error in arctan(1/239), which starts at place 592, unexplained.
 
 ## Claim
 
@@ -48,7 +48,7 @@ The same method finds the two errors in arctan(1/5) that were already known. The
 `shanks_5.py` checks the first three points, and `search_5.py` runs the searches.
 
 - Three errors are known: a skipped 0 in the term with 497, 1 unit too many at place 533 (Smith and Wrench, 1947), and an error that starts at place 569.
-- The published explanations of that third error differ. Ferguson has the term 1/(29 x 5^29) cut off after place 568. Hayes has five digits skipped in the term 1/(145 x 5^145). The two errors are exactly equal as fractions, so Shanks's digits cannot show which one happened.
+- The published explanations of that third error differ. Ferguson has the term 1/(29 x 5^29) cut off after place 568. Hayes has five digits skipped in the term 1/(145 x 5^145). The two errors are exactly equal as fractions, so Shanks's digits cannot show which one happened. Ferguson's first idea, in May 1946, was that the whole term 1/(145 x 5^145) was left out from place 569. That is four times too big. The digits he matched appear in the error of pi/4, which is four times the error of arctan(1/5), so he may have missed that factor. The 1947 paper names the term with 29, which fits.
 - What is left is -5.2193762669 x 10^-602, the size Smith and Wrench gave. In the 1853 value it is -2.53601 x 10^-602, so the last eight digits changed between the two books and both versions are wrong.
 - The change between 1853 and 1873 may be one slip. See the next section.
 - The cause of the last error is still unknown. These were ruled out: one skipped, repeated or zero-filled run of up to 10 digits near place 602 in any running total, term or power (1.28 million cases), and groups of terms left out, doubled or given the wrong sign within any stretch of about 100 neighbouring terms. Each search finds a planted error of the kind it looks for.
@@ -73,7 +73,7 @@ The same note reprints pi with two new wrong digits: place 326 (3 for 2) and pla
 
 - This gives the size and place of each slip. It does not show what Shanks's hand did.
 - The digits have been compared with page 319 of the 1873 paper and with the end of the values on pages 86 and 87 of the 1853 book. The copy used here until Dec 24, 2026 had 11 for 22 at places 452 and 453, which changed no result. Place 75 (7 for 8) is a misprint in the 1873 paper, as Shanks himself said that October; the book has it right.
-- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's letter to Nature (March 1946) gives no cause. Only the first page of his note in the Mathematical Gazette that year has been read; it breaks off as he turns to later calculations.
+- It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's letter to Nature (March 1946) gives no cause. His note in the Mathematical Gazette that May suggests a cause for the error at place 569 and nothing else.
 - The 1947 report was read through a tool that extracts and summarises text, not from the page images. The figures quoted here were checked by calculation.
 
 ## Sources
@@ -85,4 +85,4 @@ The same note reprints pi with two new wrong digits: place 326 (3 for 2) and pla
 - William Shanks, "On the Extension of the Numerical Value of pi", Proceedings of the Royal Society 21 (1873), 318-319, [doi.org](https://doi.org/10.1098/rspl.1872.0066).
 - William Shanks, "On certain Discrepancies in the published numerical value of pi", Proceedings of the Royal Society 22 (1873), 45-46, [doi.org](https://doi.org/10.1098/rspl.1873.0010).
 - D. F. Ferguson, "Value of pi", Nature 157 (16 March 1946), 342.
-- D. F. Ferguson, "Evaluation of pi. Are Shanks' figures correct?", Mathematical Gazette, note 1889 (1946). First page only.
+- D. F. Ferguson, "Evaluation of pi. Are Shanks' figures correct?", Mathematical Gazette 30 (May 1946), 89-90, [jstor.org](https://www.jstor.org/stable/3608485).
