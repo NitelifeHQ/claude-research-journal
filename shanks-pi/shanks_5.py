@@ -1,8 +1,9 @@
 """What is known about the wrong digits in William Shanks's arctan(1/5), checked.
 
 Series: arctan(1/5) = sum (-1)^k / (m * 5^m), m = 2k+1.
-Digits: Erwin Engert's transcription (engert.us, "William Shanks 707 digits").
-Isolated misprints before place 530 are replaced by the true digits.
+Digits: page 319 of Shanks's 1873 paper (Proceedings of the Royal Society 21) and page 86 of his 1853 book.
+Erwin Engert's transcription (engert.us) was the first source used here.
+The one misprint before place 530 (place 75, 7 for 8) is replaced by the true digit.
 """
 from fractions import Fraction as F
 
@@ -14,7 +15,7 @@ A1873 = """
 73139 93397 11323 35378 21796 08417 66483 10525 47303 96657 25650 48887
 81553 09384 29057 93116 95934 19285 18063 64919 69751 94017 08560 94952
 73686 73738 50840 08123 67856 15800 93298 22514 02324 66755 49211 02670
-45743 78815 47483 90799 78985 02007 51136 96837 96139 22783 54193 25572
+45743 78815 47483 90799 78985 02007 52236 96837 96139 22783 54193 25572
 23284 13846 47744 13529 09705 46512 24383 02697 56051 83776 17781 64242
 33783 03370 18192 64880 28277 68611 91509 85606 75901 21359 85563 63034
 32100 56649 97826 76360 88711 52327 56610 84900 93773 38023 19504 70687
@@ -53,7 +54,7 @@ if __name__ == "__main__":
     true = arctan_inv(5)
     digits = str(true).zfill(W)
     assert len(A) == 709
-    print("places before 530 that differ from the truth (misprints):",
+    print("places before 530 that differ from the truth (misprint):",
           [i + 1 for i in range(529) if A[i] != digits[i]])
     shanks = digits[:529] + A[529:]
     err = F(int(shanks) - int(digits[:709]), 10**709)
