@@ -7,3 +7,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 ## Projects
 
 - [William Shanks's pi](shanks-pi/): which small slips produced the wrong digits in a famous hand calculation from 1873.
+- [Does the river keep Christmas?](river-calendar/): holidays and Sundays in the flow below a power dam.
