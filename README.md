@@ -8,3 +8,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 
 - [William Shanks's pi](shanks-pi/): which small slips produced the wrong digits in a famous hand calculation from 1873.
 - [Does the river keep Christmas?](river-calendar/): holidays and Sundays in the flow below a power dam.
+- [A canon and a catch](canon-and-catch/): how Tallis's canon of 1567 fits itself, and a new catch for three voices with something hidden in the rests.
