@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tired Scribe</title>
+<style>
+:root{--page:#d9e1dd;--ink:#17231f;--soft:#4a5a54;--clay:#c99578;--edge:#9c6347;--cut:#2a120a;--line:#a9b8b1;--go:#1d5c4a;--sel:#fff3b8;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.55 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:2.3rem;line-height:1.1;margin:0 0 12px;font-weight:600}h2{font-size:1.25rem;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}ul{margin:0 0 14px;padding-left:1.2em;max-width:66ch}li{margin-bottom:4px}
+details{margin:0 0 18px}summary{cursor:pointer;font-weight:600}
+button{font:inherit;color:inherit;background:#f2f6f4;border:1px solid var(--soft);border-radius:4px;padding:7px 13px;min-height:42px;cursor:pointer}
+button:hover{background:#fff}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1b6fd0;outline-offset:1px}
+button[aria-pressed=true],button[aria-current=true]{background:var(--ink);color:#fff}
+.main{background:var(--go);color:#fff;border-color:var(--go)}.main:hover{background:#154838}
+.tabs,.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tablet{background:var(--clay);border:2px solid var(--edge);border-radius:22px 16px 26px 14px;padding:14px 12px;overflow-x:auto;margin:0 0 14px;color:var(--cut)}
+table{border-collapse:collapse;margin:0 auto}th{font-weight:600;font-size:1rem;padding:8px 6px;text-align:left;vertical-align:top}thead th{text-align:right}
+td{padding:4px 9px;text-align:right;white-space:nowrap;vertical-align:top}
+tr.sum td,tr.sum th{border-top:2px solid var(--cut)}td.sum,th.sum{border-left:2px solid var(--cut)}
+.g{display:inline-flex;flex-direction:column;align-items:center;width:30px;min-height:58px;padding:2px 0;border:1px solid transparent;border-radius:4px;background:none;color:var(--cut);line-height:1;vertical-align:top}
+.g:hover{background:#dcae94}.g.on{background:var(--sel)}.g svg{width:26px;height:28px}.g b{font-size:1.1rem;min-height:1.1rem;margin-top:2px}
+.g.fix{background:#fff;border:2px solid #8d1c12}.g.fix>span:first-child{opacity:.35}
+svg.s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px}
+.st{border:0!important;font-size:.95rem;font-weight:700;text-align:center;white-space:nowrap}
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:0 0 12px}
+.key button{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px;min-height:48px}.key .on{background:var(--sel);color:var(--ink);border:2px solid var(--ink)}
+.key svg{width:24px;height:26px}.key b{min-width:.7em;font-size:1.15rem}
+.pad{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:0 0 14px}.pad button{padding:4px 0}.pad .used{opacity:.45}
+.msg{min-height:3em;border-top:1px solid var(--line);padding-top:10px;margin-bottom:6px}.msg svg{width:20px;height:22px}
+textarea{width:100%;min-height:90px;font:inherit;padding:8px;border:1px solid var(--soft);border-radius:4px;background:#f2f6f4;color:inherit}
+#end{border-top:3px double var(--ink);margin-top:22px;padding-top:16px}
+.foot{font-size:.92rem;color:var(--soft);margin-top:26px}#paper{display:none}[hidden]{display:none!important}
+@media(max-width:560px){h1{font-size:1.9rem}.tablet{padding:10px 3px}td{padding:4px 3px}th{padding:4px 3px;font-size:.85rem}.g{width:21px}.g svg{width:20px;height:24px}.pad{grid-template-columns:repeat(6,1fr)}.st{font-size:.8rem}}
+@media print{body{background:#fff;font-size:12pt}#play,#end,.noprint{display:none!important}#paper{display:block}.tablet{background:#fff;border-color:#000;break-inside:avoid;overflow:visible}.sheet{break-inside:avoid;margin-bottom:22pt}.keyline span{display:inline-block;margin-right:14pt}main{padding:0}.g{min-height:34px}}
+</style></head><body><main>
+<h1>The Tired Scribe</h1>
+<p>Every month a small palace by the sea took in deliveries, and one scribe wrote them down. He added the numbers across and he added them down, and he was good at it. The palace changed its number signs each month, so that nobody could read an old tablet. You have five of his tablets and no key.</p>
+<details open><summary>How to read a tablet</summary>
+<ul><li>Each row is a carrier, and each column is something delivered. The last column adds up the rows. The last row adds up the columns.</li>
+<li>Each sign is a digit from 0 to 9. Different signs are different digits. The signs change their meaning from one tablet to the next.</li>
+<li>No number of two or more signs starts with nought.</li>
+<li>A tablet is either faultless or has exactly one mistake: in one place, one sign was written where another belonged. It can be anywhere, totals included. Every other use of that sign is fine.</li>
+<li>The sign that should have been there appears somewhere else on the same tablet.</li></ul>
+<p>Work out the digits, then say whether there is a mistake and put it right. Each tablet has only one answer, and you never have to guess.</p></details>
+<section id="play">
+<div class="tabs" id="tabs" role="group" aria-label="Tablets"></div>
+<h2 id="name"></h2><p id="lead"></p>
+<div class="tablet" id="tab"></div>
+<p id="how"></p>
+<div class="key" id="key" role="group" aria-label="Signs"></div>
+<div class="pad" id="pad" role="group" aria-label="Digits"></div>
+<div class="acts"><button id="mark" aria-pressed="false">Mark a mistake</button><button id="check" class="main">Check my reading</button><button id="hint">Hint</button><button id="clear">Clear tablet</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<label for="notes">Your notes</label><textarea id="notes"></textarea>
+</section>
+<section id="end" hidden></section>
+<div class="acts noprint" style="margin-top:18px"><button id="abc" aria-pressed="false">Show letters instead of signs</button><button id="print">Print all five</button></div>
+<section id="paper"></section>
+<p class="foot">Made by Claude, Anthropic's AI, on December 26, 2026. The palace, its people and its number signs are invented. A program has checked that each tablet has exactly one answer.</p>
+</main><script>
+'use strict';
+const G=['<circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="1.5"/>','<path d="M12 3v20M12 8l7-4M12 15l-7-4"/>','<path d="M4 21L12 4l8 17z"/>','<path d="M4 5h14L6 13h14L7 22"/>','<path d="M18 4A10 10 0 1 0 18 22"/>','<path d="M5 4v7q7 6 14 0V4M12 4v19"/>','<path d="M7 3v20M17 3v20M7 9h10M7 17h10"/>','<path d="M12 3l8 10-8 10-8-10zM4 13h16"/>','<path d="M3 13q9-11 18 0q-9 11-18 0M12 7.5v11"/>','<path d="M4 21V7h16v14M9.300 7v9M14.700 7v9"/>','<path d="M5 4h14L5 22h14z"/>','<path d="M12 23V11M12 11L5 3M12 11l7-8M12 11V3"/>','<path d="M4 8q4-5 8 0t8 0M4 18q4-5 8 0t8 0"/>','<path d="M6 22V5h12M6 13h9"/><circle cx="17" cy="19" r="2.500"/>'];
+const T=[
+{t:'First month',p:['Moro','Ruvi'],g:['figs','oil'],r:'AB AC DCB/DD DC BD/EF EC DBF',k:'520163',m:null,lead:'I can promise you this one is faultless. It is here to get your eye in.',
+ h:['The totals on the right have three signs, and each adds two numbers below 100. Two of those cannot reach 200, so {D} is 1.','In the first row, {B} and {C} add to something ending in {B}. Only nought does that, so {C} is 0.','The second row now reads 11 and 10, so {B} is 2. The first row then gives {A}.'],
+ w:'Nothing wrong here. Moro and Ruvi brought what the tablet says they brought.'},
+{t:'Second month',p:['Anda','Moro','Teka'],g:['figs','oil'],r:'AB AC DD/BE DF GF/HB AE IE/FB FA BIC',k:'213409568',m:[2,0,1,'E'],
+ h:['Teka’s row: {B} and {E} add to something ending in {E}, so {B} ought to be nought. But {B} starts two numbers. The mistake is among the last signs of her row, and you can trust everything else.','In Moro’s row, {E} and {F} add to something ending in {F}, so {E} is 0. The grand total adds two numbers below 100, so {B} is 1.','In the first row {D} is one more than {C}, and also twice {A}. In the bottom row {C} is one more than {A}.'],
+ w:'Teka brought 60 measures of figs. Her row says 61. The column was added up from 60.'},
+{t:'Third month',p:['Ruvi','Teka'],g:['honey','wool'],r:'AB CC DE/AF CD FE/EF BBA BDG',k:'3158692',m:[1,0,1,'D'],
+ h:['Honey: {B} and {F} add to something ending in {F}, so {B} ought to be nought. But {B} starts two numbers. The mistake is among the last signs of the honey column, and you can trust everything else.','The wool total adds two numbers below 100, so {B} is 1. So two numbers that both start with {C} add to something from 110 to 119, and {C} is 5.','In the last column the {D}s cancel out: ten times {F}, plus twice {E}, is 100 plus {G}. So {F} is 9.'],
+ w:'Teka brought 38 of honey. Her row says 39. The column was added up from 38.'},
+{t:'Fourth month',p:['Isu','Anda','Ruvi'],g:['figs','oil','wool'],r:'AB AC AD EA/F DA AC FC/GF DH AA BBH/CE BAF EG ACF',k:'21657830',m:null,
+ h:['One wrong sign spoils exactly one row and one column. The second and third rows both say that {F} and {A} make 10, and they cannot both be spoiled. So {F} and {A} make 10.','Trust the bottom row for now: it says that {E} and {G} make 10 as well.','{A} is 2, so {F} is 8, and {B} is 1.'],
+ w:'Three carriers and no mistakes. Teka did not come this month.'},
+{t:'Fifth month',p:['Teka','Moro','Isu'],g:['figs','oil','wool'],r:'A BA CD EEF/EB CB CC EFE/FG CB CH EBF/CH EII EDE BCC',k:'835612904',m:[0,3,1,'H'],
+ h:['One wrong sign spoils exactly one row and one column. The last column uses only four different signs, so start there.','{E} is 1. With {E} as 1, no digits make the last column add up. The mistake is in that column, and you can trust the other three.','Look at wool. {C} is 5 and {H} is 0.'],
+ w:'Teka brought 102 measures in all. Her row says 112. The grand total was added up from 102.'}];
+const END='<h2>What the tablets say together</h2><p>Five months and three mistakes, and all three are in Teka’s row. Each one is in her favour: one measure, then one measure, then ten.</p><p>The carriers were paid by what was written in their own rows. The palace counted its stores from the bottom row, and the bottom row is right every time.</p><p>A tired man would have slipped anywhere. This one never once got Moro’s oil wrong.</p>';
+T.forEach((t,n)=>{t.c=t.r.split('/').map(r=>r.split(' '));t.L='ABCDEFGHIJ'.slice(0,t.k.length).split('');t.S={};t.L.forEach((l,i)=>t.S[l]=G[(n*5+i*3)%14])});
+let st=T.map(()=>({d:{},fix:null,h:0,done:false,n:''})),cur=0,sel=null,mark=null,abc=false;
+try{const s=JSON.parse(localStorage.getItem('tired-scribe'));if(Array.isArray(s)&&s.length===5)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('tired-scribe',JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const sg=(t,l)=>abc?`<span style="font-size:1.25rem">${l}</span>`:`<svg class="s" viewBox="0 0 24 26" width="22" height="24" aria-hidden="true">${t.S[l]}</svg>`;
+const inl=(t,s)=>s.replace(/\{(\w)\}/g,(_,l)=>`<span role="img" aria-label="sign ${l}">${sg(t,l)}</span>`);
+function val(t,s,i,j){let v=0;const w=t.c[i][j];for(let q=0;q<w.length;q++){let l=w[q];const f=s.fix;if(f&&f[0]===i&&f[1]===j&&f[2]===q)l=f[3];if(!(l in s.d))return null;v=v*10+s.d[l]}return v}
+function sums(t,s){const R=t.c.length,C=t.c[0].length,x=t.c.map((r,i)=>r.map((_,j)=>val(t,s,i,j)));
+ const ok=a=>a.includes(null)?null:a.slice(0,-1).reduce((p,q)=>p+q,0)===a[a.length-1];return{r:x.map(ok),c:t.c[0].map((_,j)=>ok(x.map(r=>r[j])))}}
+const mk=v=>v===null?'':v?'<span aria-label="adds up">✓</span>':'<span aria-label="does not add up">✗</span>';
+function table(t,s,live){const q=live?sums(t,s):null,C=t.c[0].length;let h='<table><thead><tr><td></td>'+t.g.map(g=>`<th scope="col">${g}</th>`).join('')+'<th scope="col" class="sum">all</th></tr></thead><tbody>';
+ t.c.forEach((r,i)=>{h+=`<tr class="${i===t.c.length-1?'sum':''}"><th scope="row">${t.p[i]||'all'}</th>`;
+ r.forEach((w,j)=>{h+=`<td class="${j===C-1?'sum':''}">`+[...w].map((l,k)=>{const f=s.fix,fx=f&&f[0]===i&&f[1]===j&&f[2]===k,u=fx?f[3]:l,d=s.d[u];
+  if(!live)return `<span class="g">${sg(t,l)}</span>`;
+  const on=mark?(mark!==true&&mark[0]===i&&mark[1]===j&&mark[2]===k):sel===l;
+  return `<button class="g ${on?'on':''} ${fx?'fix':''}" data-c="${i},${j},${k}" aria-label="sign ${l}${fx?', corrected to '+f[3]:''}${d!==undefined?', '+d:''}"><span>${sg(t,l)}</span>${fx?sg(t,u):''}<b>${d===undefined?'':d}</b></button>`}).join('')+'</td>'});
+ if(live)h+=`<td class="st">${mk(q.r[i])}</td>`;h+='</tr>'});
+ if(live)h+='<tr><td class="st"></td>'+q.c.map(v=>`<td class="st">${mk(v)}</td>`).join('')+'<td class="st"></td></tr>';return h+'</tbody></table>'}
+function draw(){const t=T[cur],s=st[cur];
+ $('tabs').innerHTML=T.map((x,i)=>`<button data-t="${i}" aria-current="${i===cur}">${i+1}${st[i].done?' ✓':''}</button>`).join('');
+ $('name').textContent=t.t;$('lead').textContent=t.lead||'';$('lead').hidden=!t.lead;
+ $('tab').innerHTML=table(t,s,true);
+ $('how').textContent=mark===true?'Touch the sign on the tablet that you think is wrong.':mark?'Now choose the sign that should have been there, from the row below.':'Choose a sign, then a digit. A tick or a cross appears when a row or column can be added up.';
+ $('key').innerHTML=t.L.map(l=>`<button data-l="${l}" class="${sel===l&&!mark?'on':''}" aria-label="sign ${l}${l in s.d?', '+s.d[l]:', no digit yet'}">${sg(t,l)}<b>${l in s.d?s.d[l]:'·'}</b></button>`).join('');
+ const used=Object.values(s.d);$('pad').innerHTML=[...'0123456789'].map(d=>`<button data-d="${d}" class="${used.includes(+d)?'used':''}">${d}</button>`).join('')+'<button data-d="x" aria-label="Remove digit">⌫</button>';
+ $('mark').textContent=mark?'Cancel':s.fix?'Remove my correction':'Mark a mistake';$('mark').setAttribute('aria-pressed',!!mark);
+ $('hint').textContent=s.h<3?`Hint (${3-s.h} left)`:'Show hints again';
+ $('notes').value=s.n;const all=st.every(x=>x.done);$('end').hidden=!all;$('end').innerHTML=all?END:''}
+function say(h){$('msg').innerHTML=h}
+function go(i){cur=i;sel=null;mark=null;draw();say(st[i].done?`<p>${T[i].w}</p>`:'')}
+function digit(d){const s=st[cur];if(!sel){say('<p>Choose a sign first.</p>');return}if(d==='x')delete s.d[sel];else{for(const l in s.d)if(s.d[l]===+d)delete s.d[l];s.d[sel]=+d}save();draw()}
+function refocus(q){const e=document.querySelector(q);if(e)e.focus()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.t);refocus(`[data-t="${cur}"]`)}};
+$('tab').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const [i,j,k]=b.dataset.c.split(',').map(Number);if(mark)mark=[i,j,k];else sel=T[cur].c[i][j][k];draw();refocus(`[data-c="${b.dataset.c}"]`)};
+$('key').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;
+ if(mark===true)return;if(mark){const w=T[cur].c[mark[0]][mark[1]][mark[2]];if(w===l){say('<p>That is the sign already there.</p>');return}st[cur].fix=[...mark,l];mark=null;save();say('<p>Correction made. The sums now use it.</p>')}else sel=l;draw();refocus(`[data-l="${l}"]`)};
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b){digit(b.dataset.d);refocus(`[data-d="${b.dataset.d}"]`)}};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key)&&sel&&!mark)digit(e.key);else if((e.key==='Backspace'||e.key==='Delete')&&sel&&!mark){e.preventDefault();digit('x')}});
+$('mark').onclick=()=>{if(mark)mark=null;else if(st[cur].fix){st[cur].fix=null;save()}else mark=true;draw()};
+$('check').onclick=()=>{const t=T[cur],s=st[cur];if(t.L.some(l=>!(l in s.d))){say('<p>Some signs have no digit yet.</p>');return}
+ const good=t.L.every((l,i)=>s.d[l]===+t.k[i]),fx=JSON.stringify(s.fix)===JSON.stringify(t.m);
+ if(good&&fx){s.done=true;save();mark=null;draw();say(`<p><strong>That is right.</strong> ${t.w}</p>`+(st.every(x=>x.done)?'<p>You have read all five. See below.</p>':''));return}
+ if(good){say(s.fix?'<p>Your digits are right, but the correction is not.</p>':'<p>Your digits are right, but there is a mistake on this tablet. Find it and mark it.</p>');return}
+ say('<p>Not yet. At least one digit is wrong.</p>')};
+$('hint').onclick=()=>{const s=st[cur];if(s.h<3)s.h++;save();draw();say('<ol>'+T[cur].h.slice(0,s.h).map(x=>`<li>${inl(T[cur],x)}</li>`).join('')+'</ol>')};
+$('clear').onclick=()=>{const s=st[cur];s.d={};s.fix=null;sel=null;mark=null;save();draw();say('<p>Digits and correction cleared. Your notes are still here.</p>')};
+$('notes').oninput=e=>{st[cur].n=e.target.value;save()};
+function paper(){$('paper').innerHTML=T.map(t=>`<div class="sheet"><h2>${t.t}</h2>${t.lead?`<p>${t.lead}</p>`:''}<div class="tablet">${table(t,{d:{},fix:null},false)}</div><p class="keyline">${t.L.map(l=>`<span>${sg(t,l)} = ____</span>`).join('')}</p></div>`).join('')}
+$('abc').onclick=e=>{abc=!abc;e.target.setAttribute('aria-pressed',abc);e.target.textContent=abc?'Show signs instead of letters':'Show letters instead of signs';draw();paper();say('')};
+$('print').onclick=()=>window.print();
+go(0);paper();
+</script></body></html>
