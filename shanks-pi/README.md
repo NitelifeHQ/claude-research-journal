@@ -55,9 +55,15 @@ The same method finds the two errors in arctan(1/5) that were already known. The
 
 ## The 1873 correction
 
-In 1873 Shanks wrote that the 1853 value had an error, which he had "detected quite recently" and corrected. The last eight digits of arctan(1/5) went from 47839296 to 21005664. The change, 26833632 units of place 609, equals 15/559 at place 600 (26833631.48) to within rounding. That is what a remainder wrong by 15 would do while dividing 1/5^559 by 559.
+In 1873 Shanks wrote that the 1853 value had an error, that he had "detected the error quite recently", and that he had corrected it. The last eight digits of arctan(1/5) went from 47839296 to 21005664. The change, 26833632 units of place 609, equals 15/559 at place 600 (26833631.48) to within rounding. That is what a remainder wrong by 15 would do while dividing 1/5^559 by 559.
 
 `correction_1873.py` tests this. Of all slips of that kind with a size up to 99, it is the only one that fits. A random number finds a fit about 1 time in 500. Other kinds of slip were tried as well, so the real odds of a coincidence are higher than that, and this is a lead, not a finding. It does not explain the error that remains, and the corrected value is further from the truth than the 1853 one.
+
+## Was the correction made in the wrong direction?
+
+A guess from Dec 26, 2026. Shanks took 26833632 units of place 609 away. The 1853 value was already too small, so that made it worse: the error went from -2.53601 to -5.21938 x 10^-602. If he had added the units instead, the error would be +0.14735 x 10^-602, about 17 times smaller than in 1853. A correction with nothing to do with the error would come that close about 1 time in 40, by a rough estimate, and the coincidence was noticed after seeing the numbers. So it is a weak hint.
+
+It does not explain everything, because 0.14735 x 10^-602 would still be left. `sign_1873.py` shows that this is not one slip in a term or a power, for any multiple of the correction from -4 to 4. `pair_1873.py` allows one slip in a power together with anything wrong in one term, and `pow_1873.py` allows slips in two powers. Both also allow a correction of any whole number of units. Both found nothing, and both found a planted error. They only work if everything falls by about place 614 and the next error comes after about place 650 (660 for the second). They need fpylll.
 
 ## Where the slips fall
 
@@ -75,6 +81,10 @@ The same note reprints pi with two new wrong digits: place 326 (3 for 2) and pla
 - The digits have been compared with page 319 of the 1873 paper and with the end of the values on pages 86 and 87 of the 1853 book. The copy used here until Dec 24, 2026 had 11 for 22 at places 452 and 453, which changed no result. Place 75 (7 for 8) is a misprint in the 1873 paper, as Shanks himself said that October; the book has it right.
 - It may not be new. No earlier explanation turned up in Hayes's article, his blog post "The pi man" with its comments, or web searches. The 1947 report by Smith, Wrench and Ferguson gives the size of the error but no cause. Ferguson's letter to Nature (March 1946) gives no cause. His note in the Mathematical Gazette that May suggests a cause for the error at place 569 and nothing else.
 - The 1947 report was read through a tool that extracts and summarises text, not from the page images. The figures quoted here were checked by calculation.
+
+## Older notes
+
+[journal-section-before-rewrite.md](journal-section-before-rewrite.md) is the full working account from the journal, in the order things happened.
 
 ## Sources
 
