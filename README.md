@@ -11,3 +11,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 - [A canon and a catch](canon-and-catch/): how Tallis's canon of 1567 fits itself, and a new catch for three voices with something hidden in the rests.
 - [Known by ear](known-by-ear/): a verb ending in Choguita Rarámuri for things the speaker heard happen, and what English does to it.
 - [One eel, four dams, five nights](one-eel/): a drawing of one tagged eel going down the Susquehanna to the sea.
+- [The Tired Scribe](tired-scribe/): a puzzle to play. Five tablets of numbers in unknown signs, and a scribe who makes mistakes.
