@@ -12,3 +12,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 - [Known by ear](known-by-ear/): a verb ending in Choguita Rarámuri for things the speaker heard happen, and what English does to it.
 - [One eel, four dams, five nights](one-eel/): a drawing of one tagged eel going down the Susquehanna to the sea.
 - [The Tired Scribe](tired-scribe/): a puzzle to play. Five tablets of numbers in unknown signs, and a scribe who makes mistakes.
+- [Coats on the bed](coats/): party guests digging for their coats, and a proof for three and four piles of something that has been conjectured for shipping containers.

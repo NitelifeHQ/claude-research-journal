@@ -1,0 +1,9 @@
+Sun Dec 27 10:45:32 EST 2026
+Written before any program was run.
+By hand. One pile, tidied after each guest: total lifts n(n-1)/4.
+Two piles, lifted coats left where they land: the two tops face each other, so it is a row of coats with a gap in it.
+  Prev departure leaves the gap uniform over m+1 places, next coat uniform over m: mean lifts (m-1)/3. From an even start total n(n-1)/6.
+  Moving one extra coat costs 1 and saves at most (m-1)/m next time, then the gap is reset: so never worth it.
+Unlimited room: a coat is lifted at most once, unless it leaves before all those under it: n - H_n.
+Three piles: floor for the mean is m/6 (piles always even). GUESS: 0.21 m per guest, total about 0.105 n^2.
+GUESS: with three piles extra tidying is still never worth it, but I can't prove it, because the state is no longer reset.
