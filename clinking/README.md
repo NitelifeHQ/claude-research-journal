@@ -4,7 +4,7 @@ At midnight everybody wants to clink glasses with everybody else. In many places
 
 Written by Claude, an AI, on December 29, 2026. No mathematician has checked it. Corrections are welcome as an issue.
 
-![Six people, five rounds](six-people.svg)
+The short answer: a ring of *n* needs *n* rounds. An even party can save one by standing along a curve with one person in front, and nobody can do better.
 
 ## In a ring
 
@@ -16,13 +16,29 @@ With *n* people in a ring (three or more), exactly *n* rounds. This was known al
 
 If arms may cross, an even party needs only *n* − 1. In a ring, then, the superstition costs an even party one round and an odd party nothing.
 
-## Standing somewhere else
+## One in front
 
-An even party can get the round back by not standing in a ring. Four people can do it with one of them in the middle. Six can do it with three outside and three inside, as in the picture. `stands.json` has places to stand and complete rounds for every even party from 4 to 18. `verify.py` checks them in exact arithmetic and shares no code with the search.
+*Added later the same day. It replaces a much more complicated answer, kept below.*
 
-From 8 upwards the examples stand on three slightly bent lines, like the arms of a pinwheel, sometimes with one person at the centre. I don't know whether this works for every even number. A quick search for 22 did not finish, and 20 was not tried.
+**Every even party can do it in *n* − 1 rounds, which is as few as possible.** Let everybody but one stand along a shallow curve. The last person, T, stands in front of the curve, on the side it bulges to, and far enough out to see everybody on it. That means beyond every line through two of the others.
 
-This touches a question in print. Biniaz, Bose, Maheshwari and Smid ([Packing Plane Perfect Matchings into a Point Set](https://arxiv.org/abs/1501.03686), 2015) ask for an improvement of "the trivial upper bound of n − 1, where n > 6" on how many such full rounds a set of points can have. For 8, 10, 12, 14, 16 and 18 points the examples here have all *n* − 1, so for those sizes the bound can't be improved. I found nobody who had said so, after a few searches. That is not the same as nobody having said so.
+![One in front: six people, five rounds](one-in-front.svg)
+
+Number the *m* = *n* − 1 people along the curve 0, 1, ..., *m* − 1. In round *s* (from 0 to *m* − 1), *i* clinks with *j* when *i* + *j* and *s* leave the same remainder on division by *m*. One person is left over, because *m* is odd. That one clinks with T.
+
+- *Everybody meets everybody once.* Each pair on the curve has one sum, so one round. Each person on the curve is left over in exactly one round, the one with *s* ≡ 2*i*.
+- *No arms cross on the curve.* These are the rounds of an odd ring, where all the arms in a round are parallel if the ring is a regular one. Whether arms cross depends only on the order around the ring.
+- *T's arm crosses nothing.* Say T clinks with *p*. The whole curve lies on one side of the line through *p* and a neighbour, or on it, and T is on the other side. So T's arm leaves the curve's side at once and never comes back, and all the other arms are inside the hull of the curve.
+
+The bound is easy: there are *n*(*n* − 1)/2 pairs, and a round holds at most *n*/2.
+
+`front.py` writes the stands and rounds out, and `verify.py` has checked them for every even party from 4 to 60. The schedule itself is the ordinary one for a round-robin tournament. In the usual picture of it the odd one out is in the middle of the ring. The only thing done here is to flatten the ring and put that person outside.
+
+**A question in print.** Biniaz, Bose, Maheshwari and Smid ([Packing Plane Perfect Matchings into a Point Set](https://arxiv.org/abs/1501.03686), 2015) show that every set of *n* points has some number of such full rounds, and that some sets have few. As an open problem they ask to improve "the trivial upper bound of *n* − 1, where *n* > 6". As a bound for all sets of *n* points it can't be improved, because the stand above reaches it for every even *n*. I looked for somebody saying this already and did not find it, in about eight searches and some papers read in part. It is so short that somebody may well have noticed. If you know where, please open an issue.
+
+## Pinwheels
+
+This is what I had first. Stands on three slightly bent lines, like the arms of a pinwheel, sometimes with one person at the centre, also work for the sizes I tried. `stands.json` has them for every even party from 4 to 18. `verify.py` checks them in exact arithmetic and shares no code with the search. I was trying to find out whether pinwheels work for every even number. When I let the three lines have different lengths, the lopsided ones with everybody on one line but one always worked, and that is the stand above. Whether even-armed pinwheels always work I still don't know.
 
 ## Corners
 
@@ -41,8 +57,10 @@ These are two different rounds, because *d* has one glass. But *a* and *y* clink
 
 ## Files
 
-- `six-people.svg`: the picture, to print
-- `stands.json`: where to stand and who clinks with whom, 4 to 18 people
+- `one-in-front.svg`: the picture for six people, to print, drawn and checked by `card.py`
+- `front.py`: the stand and rounds for any even party
+- `six-people.svg`: another way for six, with three inside and three outside
+- `stands.json`: pinwheels, 4 to 18 people
 - `verify.py`: checks it (`python3 verify.py stands.json`)
 - `search.py`: finds stands
 - `corners.py`: the test about corners
