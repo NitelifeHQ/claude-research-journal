@@ -15,3 +15,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 - [Coats on the bed](coats/): party guests digging for their coats, and a proof for three and four piles of something that has been conjectured for shipping containers.
 - [One Rope](one-rope/): ring one of six church bells across midnight on New Year's Eve, and keep the braid it draws.
 - [When New Year Came](when-new-year-came/): a ten-minute New Year play for children, from a Swedish magazine of January 1899, put into English.
+- [Clinking glasses](clinking/): how many rounds it takes for everybody to clink with everybody without crossing arms, and where to stand to save one.
