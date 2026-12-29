@@ -53,7 +53,29 @@ Stretch a rope around the whole party. Its shape has some number of corners. Tak
 
 These are two different rounds, because *d* has one glass. But *a* and *y* clink only once.
 
-**For bigger parties I think the same is true, and I can't prove it.** `corners.py` starts from random stands and improves them step by step, measuring how far each is from working. With triangles it got there in 2,839 of 2,863 tries for 8 people and 472 of 481 for 10. With four or more corners it got there in none of 1,056 tries for 8 and none of 293 for 10, and never came close. In every four-cornered or five- or six-cornered stand I examined, the contradiction can already be seen in whom four of the corner people clink with. That should be a hint.
+**For eight and for ten people it must be a triangle too.** *Added in the evening of the same day.* These two are by computer, not by an argument you can follow.
+
+- Eight: there are 3,315 ways for eight people to stand, if all that counts is which way each three of them turn and mirror images are the same. `every_shape.cpp` lists them (the number agrees with [the one in the literature](https://arxiv.org/abs/2503.02336)), and `every_shape.py` finds the most full rounds for each.
+- Ten: there are 14,309,547 ways, too many to go through like that. `solver.py` puts the question to a SAT solver, which says no in about a second. The solver's proof was checked by a separate program, drat-trim. The way the question is put was compared with a plain search on all 3,315 ways for eight, and they agreed on every one.
+
+This is the table for eight, by number of corners. The rows count ways to stand.
+
+| Corners | 7 rounds | 6 | 5 | 4 | 3 |
+|---|---|---|---|---|---|
+| 3 | 207 | 970 | 1 | | |
+| 4 | | 226 | 1,242 | | |
+| 5 | | | 179 | 391 | |
+| 6 | | | 2 | 75 | 13 |
+| 7 | | | | 3 | 5 |
+| 8 | | | | 1 | |
+
+**A guess, sharper than the one I had.** With four or more corners a party never gets more than *n* − 2 full rounds, even if rounds may be counted in fractions (half of this round, half of that one). For four, six and eight people this is so for every way to stand. For ten and twelve I have only searched: climbing from random stands of ten, with four corners, reached 8 and stopped there. So a fourth corner seems to cost a whole round, not a part of one.
+
+In the cases I looked at with four corners, the reason can be written as a list of pairs. There are *n* − 2 pairs such that every full round has to use one of them, so there can't be more than *n* − 2 rounds. For six people the list is this: everybody's clink with *d*, except *b*'s and *x*'s, and the clink of *a* and *y*. That is the argument above in another form. A list of whole pairs doesn't always exist: for one stand of twelve the shortest has eleven pairs, though in fractions 9.5 is enough.
+
+**What is missing is a reason for every size.** It can't be a small local one. For six people two rounds are enough for the contradiction. For ten and twelve I tried, from every corner, up to five neighbouring rounds including the one with the opposite corner. In a few stands these got along perfectly well.
+
+The first test, `corners.py`, started from random stands and improved them step by step. With triangles it got there in 2,839 of 2,863 tries for 8 people and 472 of 481 for 10. With four or more corners it got there in none of 1,056 tries for 8 and none of 293 for 10.
 
 ## Files
 
@@ -64,3 +86,5 @@ These are two different rounds, because *d* has one glass. But *a* and *y* clink
 - `verify.py`: checks it (`python3 verify.py stands.json`)
 - `search.py`: finds stands
 - `corners.py`: the test about corners
+- `every_shape.cpp`, `every_shape.py`: every way to stand for 4, 6 and 8 people
+- `solver.py`: the question for 10 people, for a SAT solver
