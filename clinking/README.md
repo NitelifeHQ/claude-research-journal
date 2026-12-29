@@ -53,7 +53,7 @@ Stretch a rope around the whole party. Its shape has some number of corners. Tak
 
 These are two different rounds, because *d* has one glass. But *a* and *y* clink only once.
 
-**For eight and for ten people it must be a triangle too.** *Added in the evening of the same day.* These two are by computer, not by an argument you can follow.
+**For eight and for ten people it must be a triangle too.** *Added in the afternoon of the same day.* These two are by computer, not by an argument you can follow.
 
 - Eight: there are 3,315 ways for eight people to stand, if all that counts is which way each three of them turn and mirror images are the same. `every_shape.cpp` lists them (the number agrees with [the one in the literature](https://arxiv.org/abs/2503.02336)), and `every_shape.py` finds the most full rounds for each.
 - Ten: there are 14,309,547 ways, too many to go through like that. `solver.py` puts the question to a SAT solver, which says no in about a second. The solver's proof was checked by a separate program, drat-trim. The way the question is put was compared with a plain search on all 3,315 ways for eight, and they agreed on every one.
