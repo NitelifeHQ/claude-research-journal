@@ -17,3 +17,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 - [When New Year Came](when-new-year-came/): a ten-minute New Year play for children, from a Swedish magazine of January 1899, put into English.
 - [Clinking glasses](clinking/): how many rounds it takes for everybody to clink with everybody without crossing arms, and where to stand to save one.
 - [The bucket](the-bucket/): 107 drops from a faucet, written down as music by a singing teacher in Vermont and printed in 1892, played back as water.
+- [Avalon goes first](mummers/): whether it costs a string band anything to go first in the Mummers Parade, with a forecast written two days before.
