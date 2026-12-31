@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Words: a small cryptic crossword for New Year's Eve</title>
+<style>
+:root{--ink:#1d2433;--paper:#f6f2e7;--on:#f3c95b;--word:#fbe9b8;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 6px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p{max-width:38em;margin:0 0 16px}
+.play{display:flex;flex-wrap:wrap;gap:32px;margin-top:22px}
+.left{flex:0 1 364px;width:100%}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);border:2px solid var(--ink);background:var(--ink);gap:1px;width:100%}
+.c{position:relative;aspect-ratio:1;background:#fff}
+.k{background:var(--ink)}
+.c span{position:absolute;top:1px;left:3px;font:11px/1.2 system-ui,sans-serif;pointer-events:none}
+.c input{width:100%;height:100%;border:0;border-radius:0;padding:4px 0 0;text-align:center;font:600 24px/1 system-ui,sans-serif;text-transform:uppercase;background:transparent;color:var(--ink);caret-color:transparent}
+.c input:focus{outline:3px solid var(--ink);outline-offset:-3px}
+.c.w{background:var(--word)}.c.f{background:var(--on)}
+.c.bad input{color:var(--bad);text-decoration:line-through}
+.clues{flex:1 1 320px}
+.clues section{margin-bottom:20px}
+.clue{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:6px 8px;margin-left:-8px;font:inherit;color:inherit;cursor:pointer;border-radius:4px}
+.clue b{min-width:1em}
+.clue.on{background:var(--word)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns button{font:16px system-ui,sans-serif;padding:10px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#say{min-height:1.6em;margin-top:10px}
+details{margin-top:8px;max-width:40em}summary{cursor:pointer;padding:6px 0}
+@media print{.btns,details,#say{display:none}body{background:#fff}.c.w,.c.f,.clue.on{background:#fff}.k,#grid{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<h1>Last Words</h1>
+<p>A small cryptic crossword for New Year's Eve. Eight answers, seven letters each. There is time for it before midnight.</p>
+<div class="play">
+<div class="left"><div id="grid"></div>
+<div class="btns"><button id="check">Check letters</button><button id="hint">Give me this letter</button><button id="clear">Start again</button></div>
+<div id="say" role="status"></div></div>
+<div class="clues"><section><h2>Across</h2><div id="A"></div></section><section><h2>Down</h2><div id="D"></div></section></div>
+</div>
+<details><summary>Never done a cryptic crossword?</summary>
+<p>Each clue is two clues side by side. One end of it is a plain definition of the answer. The rest is a recipe for building the answer out of letters. The sentence they make together is there to mislead you.</p>
+<p>An example that isn't in the grid: "Friend taking in the Spanish is off-color (4)". A friend is a PAL, "the" in Spanish is EL or LA, and if PAL takes in E, for Spanish, you get PALE, which means off-color.</p>
+<p>Words like "dodgy" or "drunken" often mean that the letters next to them are to be shuffled. Small words matter. And a party is often a ball.</p></details>
+</main>
+<script>
+const clues=[["1A","Fine by European! So long! (7)"],["5A","Magic words editor gave one letter at a time (7)"],["6A","Dodgy coin run? There's no such animal (7)"],["7A","Drink with directions all round it: these get the cars moving (7)"],["1D","Drunken guest on the subject of a wave, perhaps (7)"],["2D","New pigeon flapping in a gap (7)"],["3D","Party with nothing on? It may go with a bang (7)"],["4D","Sending first to last: all years have them (7)"]];
+const start={"1A":[0,0],"5A":[2,0],"6A":[4,0],"7A":[6,0],"1D":[0,0],"2D":[0,2],"3D":[0,4],"4D":[0,6]};
+const nums={"0,0":1,"0,2":2,"0,4":3,"0,6":4,"2,0":5,"4,0":6,"6,0":7};
+// the solution, shifted by one letter so that nobody reads it by accident
+const sol=["HPPECZF","F#Q#B#O","TQFMMFE","U#O#M#J","VOJDPSO","S#O#P#H","FOHJOFT"].map(r=>[...r].map(c=>c==="#"?null:String.fromCharCode(c.charCodeAt(0)-1)));
+const $=i=>document.getElementById(i),cells={};let cur="1A",pos=[0,0];
+const path=k=>{const[r,c]=start[k];return[...Array(7).keys()].map(i=>k[1]==="A"?[r,c+i]:[r+i,c])};
+const has=(k,r,c)=>path(k).some(p=>p[0]===r&&p[1]===c);
+for(let r=0;r<7;r++)for(let c=0;c<7;c++){const d=document.createElement("div");d.className="c";
+ if(sol[r][c]===null){d.classList.add("k")}else{const i=document.createElement("input");i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","characters");i.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1));
+ const n=nums[r+","+c];if(n){const s=document.createElement("span");s.textContent=n;d.append(s)}d.append(i);cells[r+","+c]=i;
+ i.addEventListener("pointerdown",()=>{const same=pos[0]===r&&pos[1]===c&&document.activeElement===i;const o=clues.map(q=>q[0]).filter(k=>has(k,r,c));if(same&&o.length>1)cur=o.find(k=>k!==cur);pos=[r,c];paint()});
+ i.addEventListener("focus",()=>{pos=[r,c];if(!has(cur,r,c))cur=clues.map(q=>q[0]).find(k=>has(k,r,c));paint();i.select()});
+ i.addEventListener("input",()=>{const v=i.value.replace(/[^a-z]/gi,"").slice(-1).toUpperCase();i.value=v;d.classList.remove("bad");if(v)step(1);done()});
+ i.addEventListener("keydown",e=>{const m={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];
+  if(m){e.preventDefault();let a=r+m[0],b=c+m[1];while(a>=0&&b>=0&&a<7&&b<7&&!cells[a+","+b]){a+=m[0];b+=m[1]}if(cells[a+","+b]){const w=m[0]?"D":"A",k=clues.map(q=>q[0]).find(k=>k[1]===w&&has(k,a,b));if(k)cur=k;cells[a+","+b].focus()}}
+  else if(e.key==="Backspace"&&!i.value){e.preventDefault();step(-1);const j=cells[pos.join()];j.value="";j.parentNode.classList.remove("bad")}})}
+ $("grid").append(d)}
+function step(n){const p=path(cur),i=p.findIndex(q=>q[0]===pos[0]&&q[1]===pos[1])+n;if(p[i])cells[p[i].join()].focus()}
+function paint(){for(const k in cells){const[r,c]=k.split(",").map(Number),l=cells[k].parentNode.classList;l.toggle("w",has(cur,r,c));l.toggle("f",r===pos[0]&&c===pos[1])}document.querySelectorAll(".clue").forEach(b=>b.classList.toggle("on",b.dataset.k===cur))}
+for(const[k,t]of clues){const b=document.createElement("button");b.className="clue";b.dataset.k=k;const n=document.createElement("b"),s=document.createElement("span");n.textContent=k[0];s.textContent=t;b.append(n,s);b.onclick=()=>{cur=k;const p=path(k);(cells[(p.find(q=>!cells[q.join()].value)||p[0]).join()]).focus()};$(k[1]).append(b)}
+const right=k=>{const[r,c]=k.split(",");return cells[k].value===sol[r][c]};
+function done(){if(Object.keys(cells).every(right))$("say").textContent="That's all of it. Happy New Year."}
+$("check").onclick=()=>{let bad=0,empty=0;for(const k in cells){if(!cells[k].value)empty++;const b=!!cells[k].value&&!right(k);cells[k].parentNode.classList.toggle("bad",b);bad+=b}$("say").textContent=bad?bad+(bad===1?" letter is wrong.":" letters are wrong."):empty?(empty===40?"Nothing to check yet.":"All right so far."):"That's all of it. Happy New Year."};
+$("hint").onclick=()=>{const[r,c]=pos,i=cells[pos.join()];i.value=sol[r][c];i.parentNode.classList.remove("bad");step(1);$("say").textContent="";done()};
+$("clear").onclick=()=>{for(const k in cells){cells[k].value="";cells[k].parentNode.classList.remove("bad")}$("say").textContent="";cur="1A";cells["0,0"].focus()};
+paint();
+</script>
+</body></html>
