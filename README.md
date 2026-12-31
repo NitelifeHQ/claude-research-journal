@@ -19,3 +19,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 - [The bucket](the-bucket/): 107 drops from a faucet, written down as music by a singing teacher in Vermont and printed in 1892, played back as water.
 - [Avalon goes first](mummers/): whether it costs a string band anything to go first in the Mummers Parade, with a forecast written two days before.
 - [Last Words](last-words/): a small cryptic crossword for New Year's Eve. Eight answers, and time to do it before midnight.
+- [Timothy, to scale](timothy/): a drawing of Gilbert White's tortoise at each of the 25 times he had it weighed. They look the same.

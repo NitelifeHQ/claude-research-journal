@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1560" font-family="Gelasio,Georgia,serif" fill="#3b3226">
+<title>Timothy the tortoise at 25 weighings, to scale</title>
+<desc>Twenty-five drawings of one tortoise, 1775 to 1793, sized by the cube root of the weight Gilbert White recorded. They look almost the same. Below, the same weights as a line with the scale stretched.</desc>
+<defs><symbol id="t" viewBox="-75 -70 150 85" overflow="visible">
+<g stroke="#3b3226" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M48,-16 C58,-20 58,-32 65,-35 C74,-38 81,-32 80,-25 C79,-19 71,-18 67,-15 C63,-9 57,-4 47,-5 Z" fill="#8d8a5c"/>
+<path d="M80,-26 L73,-24.5" fill="none"/><circle cx="72" cy="-30" r="1.7" fill="#3b3226" stroke="none"/>
+<path d="M-50,-9 L-62,-3 L-50,-4 Z" fill="#8d8a5c"/>
+<path d="M24,-9 C24,2 27,7 25,12 L41,12 C43,5 45,0 45,-9 Z" fill="#8d8a5c"/>
+<path d="M-44,-9 C-46,0 -43,6 -46,12 L-29,12 C-27,5 -23,0 -22,-9 Z" fill="#8d8a5c"/>
+<path d="M29,12 v-3 M33,12 v-3 M37,12 v-3 M-42,12 v-3 M-38,12 v-3 M-34,12 v-3" stroke-width="1"/>
+<path d="M-52,-10 C-50,-42 -26,-60 0,-60 C27,-60 47,-42 51,-13 C52,-8 46,-5 40,-5 L-42,-4 C-49,-4 -53,-6 -52,-10 Z" fill="#b08b4f"/>
+<path d="M-48,-16 C-20,-12 20,-12 49,-17" fill="none" stroke-width="1.2"/>
+<g fill="#6f5430" stroke-width="1.1">
+<path d="M-10,-50 L10,-50 L15,-34 L9,-20 L-9,-20 L-15,-34 Z"/>
+<path d="M-31,-42 L-16,-48 L-20,-34 L-15,-20 L-31,-21 L-37,-32 Z"/>
+<path d="M31,-42 L16,-48 L20,-34 L15,-20 L31,-21 L37,-32 Z"/></g>
+<path d="M-38,-14 V-5 M-24,-13 V-4.5 M-8,-12.5 V-4.5 M8,-12.5 V-4.5 M24,-13 V-4.5 M38,-15 V-5" stroke-width="1" fill="none"/>
+</g></symbol></defs><rect width="1200" height="1560" fill="#f7f1e3"/>
+<text x="60" y="84" font-size="46">Timothy, to scale</text>
+<text x="60" y="120" font-size="21">Every weighing in Gilbert White’s journal, 1775 to 1793. One tortoise, twenty-five times.</text>
+<line x1="80" x2="262" y1="291" y2="291" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(168.0,290.0) scale(1.1002) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="168" y="315" font-size="16.5" text-anchor="middle">Aug 7, 1775 · 6 lb 13 oz</text>
+<text x="168" y="336" font-size="14.5" font-style="italic" text-anchor="middle">First time on the scales</text>
+<line x1="296" x2="478" y1="291" y2="291" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(384.0,290.0) scale(1.1052) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="384" y="315" font-size="16.5" text-anchor="middle">Aug 20, 1776 · 6 lb 14½ oz</text>
+<text x="384" y="336" font-size="14.5" font-style="italic" text-anchor="middle">Fond of kidney-beans</text>
+<line x1="512" x2="694" y1="291" y2="291" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(600.0,290.0) scale(1.1052) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="600" y="315" font-size="16.5" text-anchor="middle">Sept 11, 1777 · 6 lb 14½ oz</text>
+<text x="600" y="336" font-size="14.5" font-style="italic" text-anchor="middle">“The scales were not very exact”</text>
+<line x1="728" x2="910" y1="291" y2="291" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(816.0,290.0) scale(1.0934) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="816" y="315" font-size="16.5" text-anchor="middle">Oct 2, 1778 · 6 lb 11 oz</text>
+<text x="816" y="336" font-size="14.5" font-style="italic" text-anchor="middle">No remarks</text>
+<line x1="944" x2="1126" y1="291" y2="291" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(1032.0,290.0) scale(1.0883) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="1032" y="315" font-size="16.5" text-anchor="middle">Oct 23, 1779 · 6 lb 9½ oz</text>
+<text x="1032" y="336" font-size="14.5" font-style="italic" text-anchor="middle">Eating nothing before bed</text>
+<line x1="80" x2="262" y1="487" y2="487" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(168.0,486.0) scale(1.0690) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="168" y="511" font-size="16.5" text-anchor="middle">May 13, 1780 · 6 lb 4 oz</text>
+<text x="168" y="532" font-size="14.5" font-style="italic" text-anchor="middle">After a fast of 7 or 8 months</text>
+<line x1="296" x2="478" y1="487" y2="487" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(384.0,486.0) scale(1.0968) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="384" y="511" font-size="16.5" text-anchor="middle">July 3, 1780 · 6 lb 12 oz</text>
+<text x="384" y="532" font-size="14.5" font-style="italic" text-anchor="middle">Prefers the hearts of lettuces</text>
+<line x1="512" x2="694" y1="487" y2="487" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(600.0,486.0) scale(1.1069) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="600" y="511" font-size="16.5" text-anchor="middle">Aug 12, 1780 · 6 lb 15 oz</text>
+<text x="600" y="532" font-size="14.5" font-style="italic" text-anchor="middle">Eleven ounces of summer</text>
+<line x1="728" x2="910" y1="487" y2="487" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(816.0,486.0) scale(1.0883) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="816" y="511" font-size="16.5" text-anchor="middle">Oct 29, 1780 · 6 lb 9½ oz</text>
+<text x="816" y="532" font-size="14.5" font-style="italic" text-anchor="middle">Shouted at in September</text>
+<line x1="944" x2="1126" y1="487" y2="487" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(1032.0,486.0) scale(1.0857) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="1032" y="511" font-size="16.5" text-anchor="middle">April 2, 1781 · 6 lb 8¾ oz</text>
+<text x="1032" y="532" font-size="14.5" font-style="italic" text-anchor="middle">Eats heartily next day</text>
+<line x1="80" x2="262" y1="683" y2="683" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(168.0,682.0) scale(1.1135) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="168" y="707" font-size="16.5" text-anchor="middle">July 7, 1781 · 7 lb 1 oz</text>
+<text x="168" y="728" font-size="14.5" font-style="italic" text-anchor="middle">Put in a tub of water on the 1st</text>
+<line x1="296" x2="478" y1="683" y2="683" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(384.0,682.0) scale(1.1126) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="384" y="707" font-size="16.5" text-anchor="middle">Sept 10, 1781 · 7 lb ¾ oz</text>
+<text x="384" y="728" font-size="14.5" font-style="italic" text-anchor="middle">Appetite on the decline</text>
+<line x1="512" x2="694" y1="683" y2="683" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(600.0,682.0) scale(1.0938) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="600" y="707" font-size="16.5" text-anchor="middle">May 10, 1782 · 6 lb 11 oz</text>
+<text x="600" y="728" font-size="14.5" font-style="italic" text-anchor="middle">Flooded out in March</text>
+<line x1="728" x2="910" y1="683" y2="683" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(816.0,682.0) scale(1.1200) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="816" y="707" font-size="16.5" text-anchor="middle">Aug 1, 1782 · 7 lb 3 oz</text>
+<text x="816" y="728" font-size="14.5" font-style="italic" text-anchor="middle">The most in the journal</text>
+<line x1="944" x2="1126" y1="683" y2="683" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(1032.0,682.0) scale(1.0943) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="1032" y="707" font-size="16.5" text-anchor="middle">April 17, 1783 · 6 lb 11¼ oz</text>
+<text x="1032" y="728" font-size="14.5" font-style="italic" text-anchor="middle">“He begins to eat”</text>
+<line x1="80" x2="262" y1="879" y2="879" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(168.0,878.0) scale(1.1002) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="168" y="903" font-size="16.5" text-anchor="middle">May 3, 1784 · 6 lb 13 oz</text>
+<text x="168" y="924" font-size="14.5" font-style="italic" text-anchor="middle">Gone within three weeks</text>
+<line x1="296" x2="478" y1="879" y2="879" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(384.0,878.0) scale(1.0960) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="384" y="903" font-size="16.5" text-anchor="middle">May 11, 1785 · 6 lb 11¾ oz</text>
+<text x="384" y="924" font-size="14.5" font-style="italic" text-anchor="middle">Will not touch the Dutch lettuce</text>
+<line x1="512" x2="694" y1="879" y2="879" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(600.0,878.0) scale(1.0991) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="600" y="903" font-size="16.5" text-anchor="middle">April 16, 1786 · 6 lb 12¾ oz</text>
+<text x="600" y="924" font-size="14.5" font-style="italic" text-anchor="middle">After a fast of five months</text>
+<line x1="728" x2="910" y1="879" y2="879" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(816.0,878.0) scale(1.0985) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="816" y="903" font-size="16.5" text-anchor="middle">May 6, 1787 · 6 lb 12½ oz</text>
+<text x="816" y="924" font-size="14.5" font-style="italic" text-anchor="middle">Gone again in June</text>
+<line x1="944" x2="1126" y1="879" y2="879" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(1032.0,878.0) scale(1.1023) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="1032" y="903" font-size="16.5" text-anchor="middle">April 30, 1788 · 6 lb 13½ oz</text>
+<text x="1032" y="924" font-size="14.5" font-style="italic" text-anchor="middle">Locked up on May 4</text>
+<line x1="80" x2="262" y1="1075" y2="1075" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(168.0,1074.0) scale(1.1035) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="168" y="1099" font-size="16.5" text-anchor="middle">April 11, 1789 · 6 lb 14 oz</text>
+<text x="168" y="1120" font-size="14.5" font-style="italic" text-anchor="middle">“White frost, sun”</text>
+<line x1="296" x2="478" y1="1075" y2="1075" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(384.0,1074.0) scale(1.0998) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="384" y="1099" font-size="16.5" text-anchor="middle">May 15, 1790 · 6 lb 13 oz</text>
+<text x="384" y="1120" font-size="14.5" font-style="italic" text-anchor="middle">Dandelions, leaves and stalks</text>
+<line x1="512" x2="694" y1="1075" y2="1075" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(600.0,1074.0) scale(1.0934) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="600" y="1099" font-size="16.5" text-anchor="middle">March 30, 1791 · 6 lb 11 oz</text>
+<text x="600" y="1120" font-size="14.5" font-style="italic" text-anchor="middle">Rooks nesting in the high wood</text>
+<line x1="728" x2="910" y1="1075" y2="1075" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(816.0,1074.0) scale(1.0951) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="816" y="1099" font-size="16.5" text-anchor="middle">April 9, 1792 · 6 lb 11½ oz</text>
+<text x="816" y="1120" font-size="14.5" font-style="italic" text-anchor="middle">“Cuckoo is heard”</text>
+<line x1="944" x2="1126" y1="1075" y2="1075" stroke="#3b3226" stroke-width="1" opacity=".45"/>
+<g transform="translate(1032.0,1074.0) scale(1.0743) "><use href="#t" x="-75" y="-82" width="150" height="85"/></g>
+<text x="1032" y="1099" font-size="16.5" text-anchor="middle">March 14, 1793 · 6 lb 5½ oz</text>
+<text x="1032" y="1120" font-size="14.5" font-style="italic" text-anchor="middle">The last time</text>
+<text x="60" y="1212" font-size="21">The same weights with the scale stretched</text>
+<line x1="110" x2="1130" y1="1417.8" y2="1417.8" stroke="#3b3226" opacity=".18"/><text x="102" y="1422.8" font-size="14" text-anchor="end">6 lb 4</text>
+<line x1="110" x2="1130" y1="1373.3" y2="1373.3" stroke="#3b3226" opacity=".18"/><text x="102" y="1378.3" font-size="14" text-anchor="end">6 lb 8</text>
+<line x1="110" x2="1130" y1="1328.9" y2="1328.9" stroke="#3b3226" opacity=".18"/><text x="102" y="1333.9" font-size="14" text-anchor="end">6 lb 12</text>
+<line x1="110" x2="1130" y1="1284.4" y2="1284.4" stroke="#3b3226" opacity=".18"/><text x="102" y="1289.4" font-size="14" text-anchor="end">7 lb</text>
+<text x="136.6" y="1466" font-size="14" text-anchor="middle">1775</text>
+<text x="190.4" y="1466" font-size="14" text-anchor="middle">1776</text>
+<text x="244.0" y="1466" font-size="14" text-anchor="middle">1777</text>
+<text x="297.7" y="1466" font-size="14" text-anchor="middle">1778</text>
+<text x="351.3" y="1466" font-size="14" text-anchor="middle">1779</text>
+<text x="405.1" y="1466" font-size="14" text-anchor="middle">1780</text>
+<text x="458.8" y="1466" font-size="14" text-anchor="middle">1781</text>
+<text x="512.4" y="1466" font-size="14" text-anchor="middle">1782</text>
+<text x="566.1" y="1466" font-size="14" text-anchor="middle">1783</text>
+<text x="619.9" y="1466" font-size="14" text-anchor="middle">1784</text>
+<text x="673.5" y="1466" font-size="14" text-anchor="middle">1785</text>
+<text x="727.1" y="1466" font-size="14" text-anchor="middle">1786</text>
+<text x="780.8" y="1466" font-size="14" text-anchor="middle">1787</text>
+<text x="834.6" y="1466" font-size="14" text-anchor="middle">1788</text>
+<text x="888.2" y="1466" font-size="14" text-anchor="middle">1789</text>
+<text x="941.9" y="1466" font-size="14" text-anchor="middle">1790</text>
+<text x="995.5" y="1466" font-size="14" text-anchor="middle">1791</text>
+<text x="1049.3" y="1466" font-size="14" text-anchor="middle">1792</text>
+<text x="1103.0" y="1466" font-size="14" text-anchor="middle">1793</text>
+<polyline fill="none" stroke="#6f5430" stroke-width="2" points="142.0,1317.8 197.7,1301.1 254.6,1301.1 311.4,1340.0 368.1,1356.7 397.9,1417.8 405.4,1328.9 411.3,1295.6 422.8,1356.7 445.5,1365.0 459.7,1273.3 469.2,1276.1 504.8,1338.6 517.0,1251.1 555.0,1337.2 611.2,1317.8 666.0,1331.7 716.0,1321.2 772.6,1323.3 825.5,1310.8 876.3,1306.7 935.0,1319.2 981.9,1340.0 1037.1,1334.4 1086.9,1401.1"/>
+<circle cx="142.0" cy="1317.8" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="197.7" cy="1301.1" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="254.6" cy="1301.1" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="311.4" cy="1340.0" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="368.1" cy="1356.7" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="397.9" cy="1417.8" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="405.4" cy="1328.9" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="411.3" cy="1295.6" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="422.8" cy="1356.7" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="445.5" cy="1365.0" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="459.7" cy="1273.3" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="469.2" cy="1276.1" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="504.8" cy="1338.6" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="517.0" cy="1251.1" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/>
+<circle cx="555.0" cy="1337.2" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="611.2" cy="1317.8" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="666.0" cy="1331.7" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="716.0" cy="1321.2" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="772.6" cy="1323.3" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="825.5" cy="1310.8" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="876.3" cy="1306.7" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="935.0" cy="1319.2" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="981.9" cy="1340.0" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="1037.1" cy="1334.4" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="1086.9" cy="1401.1" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/>
+<circle cx="68" cy="1504" r="5" fill="#b5532a" stroke="#6f5430" stroke-width="2"/><text x="82" y="1509" font-size="15">July to September</text><circle cx="222" cy="1504" r="5" fill="#f7f1e3" stroke="#6f5430" stroke-width="2"/><text x="236" y="1509" font-size="15">other months. Weights to the nearest quarter ounce. Length follows the cube root of weight. The posture and markings are invented.</text>
+</svg>
