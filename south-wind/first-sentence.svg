@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" font-family="Georgia,DejaVu Serif,serif"><style>.g{stroke:#ddd3bd;stroke-width:1}.j{stroke:#7c7264;stroke-width:1;opacity:.4}.n{stroke-width:5;stroke-linecap:round}
+.hi{stroke:#b4491f}.lo{stroke:#35627c}.s{font-size:12.5px;text-anchor:middle;fill:#7c7264}
+</style><rect width="1000" height="200" fill="#f6f1e4"/><g transform="translate(0,10)"><line x1="18" x2="990" y1="101.2" y2="101.2" class="g"/>
+<line x1="18" x2="990" y1="69.2" y2="69.2" class="g"/>
+<line x1="18" x2="990" y1="37.2" y2="37.2" class="g"/>
+<line data-k="0" x1="33.6" y1="24.4" x2="52.2" y2="24.4" class="n hi"/>
+<text data-k="0" x="42.9" y="142" class="s">phi</text>
+<line x1="52.2" y1="24.4" x2="59.5" y2="50.0" class="j"/>
+<line data-k="1" x1="59.5" y1="50.0" x2="78.1" y2="50.0" class="n lo"/>
+<text data-k="1" x="68.8" y="142" class="s">fɔ</text>
+<line x1="78.1" y1="50.0" x2="85.3" y2="24.4" class="j"/>
+<line data-k="2" x1="85.3" y1="24.4" x2="103.9" y2="24.4" class="n hi"/>
+<text data-k="2" x="94.6" y="142" class="s">ea</text>
+<line x1="103.9" y1="24.4" x2="111.2" y2="50.0" class="j"/>
+<line data-k="3" x1="111.2" y1="50.0" x2="129.8" y2="50.0" class="n lo"/>
+<text data-k="3" x="120.5" y="142" class="s">bo</text>
+<line x1="129.8" y1="50.0" x2="137.0" y2="24.4" class="j"/>
+<line data-k="4" x1="137.0" y1="24.4" x2="155.6" y2="24.4" class="n hi"/>
+<text data-k="4" x="146.3" y="142" class="s">rwa</text>
+<line data-k="6" x1="177.1" y1="30.8" x2="195.7" y2="30.8" class="n hi"/>
+<text data-k="6" x="186.4" y="142" class="s">i</text>
+<line x1="195.7" y1="30.8" x2="202.9" y2="30.8" class="j"/>
+<line data-k="7" x1="202.9" y1="30.8" x2="221.6" y2="30.8" class="n hi"/>
+<text data-k="7" x="212.2" y="142" class="s">ki</text>
+<line x1="221.6" y1="30.8" x2="228.8" y2="56.4" class="j"/>
+<line data-k="8" x1="228.8" y1="56.4" x2="247.4" y2="56.4" class="n lo"/>
+<text data-k="8" x="238.1" y="142" class="s">le</text>
+<line x1="247.4" y1="56.4" x2="254.6" y2="30.8" class="j"/>
+<line data-k="9" x1="254.6" y1="30.8" x2="273.3" y2="30.8" class="n hi"/>
+<text data-k="9" x="263.9" y="142" class="s">ea</text>
+<line x1="273.3" y1="30.8" x2="280.5" y2="56.4" class="j"/>
+<line data-k="10" x1="280.5" y1="56.4" x2="299.1" y2="56.4" class="n lo"/>
+<text data-k="10" x="289.8" y="142" class="s">tsa</text>
+<line x1="299.1" y1="56.4" x2="306.3" y2="30.8" class="j"/>
+<line data-k="11" x1="306.3" y1="30.8" x2="325.0" y2="30.8" class="n hi"/>
+<text data-k="11" x="315.6" y="142" class="s">ea</text>
+<line x1="325.0" y1="30.8" x2="332.2" y2="37.2" class="j"/>
+<line data-k="12" x1="332.2" y1="37.2" x2="350.8" y2="37.2" class="n hi"/>
+<text data-k="12" x="341.5" y="142" class="s">kxa</text>
+<line x1="350.8" y1="37.2" x2="358.0" y2="37.2" class="j"/>
+<line data-k="13" x1="358.0" y1="37.2" x2="376.7" y2="37.2" class="n hi"/>
+<text data-k="13" x="367.3" y="142" class="s">ŋ</text>
+<line data-k="15" x1="398.1" y1="43.6" x2="416.7" y2="43.6" class="n hi"/>
+<text data-k="15" x="407.4" y="142" class="s">li</text>
+<line x1="416.7" y1="43.6" x2="424.0" y2="43.6" class="j"/>
+<line data-k="16" x1="424.0" y1="43.6" x2="442.6" y2="43.6" class="n hi"/>
+<text data-k="16" x="433.3" y="142" class="s">le</text>
+<line x1="442.6" y1="43.6" x2="449.8" y2="69.2" class="j"/>
+<line data-k="17" x1="449.8" y1="69.2" x2="468.4" y2="69.2" class="n lo"/>
+<text data-k="17" x="459.1" y="142" class="s">tsa</text>
+<line x1="468.4" y1="69.2" x2="475.7" y2="43.6" class="j"/>
+<line data-k="18" x1="475.7" y1="43.6" x2="494.3" y2="43.6" class="n hi"/>
+<text data-k="18" x="485.0" y="142" class="s">tsi</text>
+<line data-k="20" x1="515.7" y1="69.2" x2="534.3" y2="69.2" class="n lo"/>
+<text data-k="20" x="525.0" y="142" class="s">xo</text>
+<line x1="534.3" y1="69.2" x2="541.6" y2="69.2" class="j"/>
+<line data-k="21" x1="541.6" y1="69.2" x2="560.2" y2="69.2" class="n lo"/>
+<text data-k="21" x="550.9" y="142" class="s">re</text>
+<line x1="560.2" y1="69.2" x2="567.4" y2="43.6" class="j"/>
+<line data-k="22" x1="567.4" y1="43.6" x2="586.0" y2="43.6" class="n hi"/>
+<text data-k="22" x="576.7" y="142" class="s">eo</text>
+<line x1="586.0" y1="43.6" x2="593.3" y2="50.0" class="j"/>
+<line data-k="23" x1="593.3" y1="50.0" x2="611.9" y2="50.0" class="n hi"/>
+<text data-k="23" x="602.6" y="142" class="s">o</text>
+<line x1="611.9" y1="50.0" x2="619.1" y2="50.0" class="j"/>
+<line data-k="24" x1="619.1" y1="50.0" x2="637.7" y2="50.0" class="n hi"/>
+<text data-k="24" x="628.4" y="142" class="s">tha</text>
+<line x1="637.7" y1="50.0" x2="645.0" y2="50.0" class="j"/>
+<line data-k="25" x1="645.0" y1="50.0" x2="663.6" y2="50.0" class="n hi"/>
+<text data-k="25" x="654.3" y="142" class="s">ta</text>
+<line data-k="27" x1="685.0" y1="56.4" x2="703.7" y2="56.4" class="n hi"/>
+<text data-k="27" x="694.4" y="142" class="s">mo</text>
+<line x1="703.7" y1="56.4" x2="710.9" y2="62.8" class="j"/>
+<line data-k="28" x1="710.9" y1="62.8" x2="729.5" y2="62.8" class="n hi"/>
+<text data-k="28" x="720.2" y="142" class="s">xo</text>
+<line x1="729.5" y1="62.8" x2="736.7" y2="82.0" class="j"/>
+<line data-k="29" x1="736.7" y1="82.0" x2="755.4" y2="82.0" class="n lo"/>
+<text data-k="29" x="746.1" y="142" class="s">bɔ</text>
+<line x1="755.4" y1="82.0" x2="762.6" y2="62.8" class="j"/>
+<line data-k="30" x1="762.6" y1="62.8" x2="781.2" y2="62.8" class="n hi"/>
+<text data-k="30" x="771.9" y="142" class="s">nɛ</text>
+<line x1="781.2" y1="62.8" x2="788.4" y2="62.8" class="j"/>
+<line data-k="31" x1="788.4" y1="62.8" x2="807.1" y2="62.8" class="n hi"/>
+<text data-k="31" x="797.8" y="142" class="s">bo</text>
+<line x1="807.1" y1="62.8" x2="814.3" y2="82.0" class="j"/>
+<line data-k="32" x1="814.3" y1="82.0" x2="832.9" y2="82.0" class="n lo"/>
+<text data-k="32" x="823.6" y="142" class="s">ba</text>
+<line x1="832.9" y1="82.0" x2="840.1" y2="62.8" class="j"/>
+<line data-k="33" x1="840.1" y1="62.8" x2="858.8" y2="62.8" class="n hi"/>
+<text data-k="33" x="849.5" y="142" class="s">be</text>
+<line x1="858.8" y1="62.8" x2="866.0" y2="62.8" class="j"/>
+<line data-k="34" x1="866.0" y1="62.8" x2="884.6" y2="62.8" class="n hi"/>
+<text data-k="34" x="875.3" y="142" class="s">li</text>
+<line data-k="36" x1="906.1" y1="69.2" x2="924.7" y2="69.2" class="n hi"/>
+<text data-k="36" x="915.4" y="142" class="s">ki</text>
+<line x1="924.7" y1="69.2" x2="931.9" y2="101.2" class="j"/>
+<line data-k="37" x1="931.9" y1="101.2" x2="950.5" y2="114.0" class="n lo"/>
+<text data-k="37" x="941.2" y="142" class="s">o</text>
+<line x1="950.5" y1="114.0" x2="957.8" y2="114.0" class="j"/>
+<line data-k="38" x1="957.8" y1="114.0" x2="976.4" y2="114.0" class="n lo"/>
+<text data-k="38" x="967.1" y="142" class="s">fi</text></g><text x="30" y="184" font-size="15" fill="#2b2622">The South Wind and the Sun once had a dispute about which of the two was the stronger.</text></svg>

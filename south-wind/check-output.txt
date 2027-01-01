@@ -1,0 +1,4 @@
+syllables 208 notes 217 Counter({'M': 78, 'H': 75, 'h': 40, 'L': 6, 'F': 5, 'f': 4})
+plain high minus last high Counter({0: 65, 1: 2, 2: 1, 3: 1})
+lowered high minus last high Counter({-1: 39, -2: 1})
+mid minus last high Counter({-4: 44, -3: 34})

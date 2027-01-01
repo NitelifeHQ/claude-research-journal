@@ -23,3 +23,4 @@ Nothing here has been checked by an expert unless a page says so. Corrections ar
 - [Ten syllables and a hop-kiln](selborne-echo/): why Gilbert White got ten quick syllables back from an echo and only four or five slow ones, as a drawing.
 - [What did he say?](kiskadee/): what eleven names hear in the call of one loud yellow bird, and whether it says the same thing in Brazil as in Mexico.
 - [Gone by evening](kolam/): one door in Chennai and a drawing in rice flour that is made there every morning, and why it can't be both a single line and the same in four mirrors.
+- [The South Wind and the Sun, hummed](south-wind/): how Solomon Plaatje's voice went up and down when he told a fable in Setswana in London, written as music by Daniel Jones in 1916 and played back as a hum.
