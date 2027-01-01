@@ -1,0 +1,37 @@
+730 days from Jan 1, 2027: all single lines. Different drawings: 462  days without one: 19 2027-01-28 2027-04-07 2027-08-16 2027-10-20  most tries: 290
+{
+  '9diamondturn': 95,
+  '9diamondfold': 96,
+  '7diamondfold': 80,
+  '5squarefold': 82,
+  '5squareturn': 94,
+  '7squareturn': 98,
+  '7squarefold': 83,
+  '7diamondturn': 83
+}
+
+Share of single lines among random drawings with every dot joined up (each link a coin toss):
+ 3 square   mirror  choices   2  drawings  4000  one line 0.0%  fewest lines 3  dots on a diagonal 3
+ 3 square   fold    choices   4  drawings  4000  one line 40.1%  fewest lines 1  dots on a diagonal 3
+ 3 square   turn    choices   3  drawings  4000  one line 67.5%  fewest lines 1  dots on a diagonal 3
+ 3 square   none    choices  12  drawings  4000  one line 56.6%  fewest lines 1  dots on a diagonal 3
+ 5 square   mirror  choices   6  drawings  4000  one line 0.0%  fewest lines 5  dots on a diagonal 5
+ 5 square   fold    choices  12  drawings  4000  one line 18.2%  fewest lines 1  dots on a diagonal 5
+ 5 square   turn    choices  10  drawings  4000  one line 45.6%  fewest lines 1  dots on a diagonal 5
+ 5 square   none    choices  40  drawings  4000  one line 21.2%  fewest lines 1  dots on a diagonal 5
+ 7 square   mirror  choices  12  drawings  4000  one line 0.0%  fewest lines 7  dots on a diagonal 7
+ 7 square   fold    choices  24  drawings  4000  one line 5.9%  fewest lines 1  dots on a diagonal 7
+ 7 square   turn    choices  21  drawings  4000  one line 29.8%  fewest lines 1  dots on a diagonal 7
+ 7 square   none    choices  84  drawings  1476  one line 5.1%  fewest lines 1  dots on a diagonal 7
+ 5 diamond  mirror  choices   3  drawings  4000  one line 0.0%  fewest lines 3  dots on a diagonal 3
+ 5 diamond  fold    choices   6  drawings  4000  one line 39.9%  fewest lines 1  dots on a diagonal 3
+ 5 diamond  turn    choices   4  drawings  4000  one line 66.5%  fewest lines 1  dots on a diagonal 3
+ 5 diamond  none    choices  16  drawings  4000  one line 55.3%  fewest lines 1  dots on a diagonal 3
+ 7 diamond  mirror  choices   6  drawings  4000  one line 0.0%  fewest lines 3  dots on a diagonal 3
+ 7 diamond  fold    choices  12  drawings  4000  one line 21.8%  fewest lines 1  dots on a diagonal 3
+ 7 diamond  turn    choices   9  drawings  4000  one line 50.3%  fewest lines 1  dots on a diagonal 3
+ 7 diamond  none    choices  36  drawings  1907  one line 27.8%  fewest lines 1  dots on a diagonal 3
+ 9 diamond  mirror  choices  10  drawings  4000  one line 0.0%  fewest lines 5  dots on a diagonal 5
+ 9 diamond  fold    choices  20  drawings  4000  one line 8.4%  fewest lines 1  dots on a diagonal 5
+ 9 diamond  turn    choices  16  drawings  4000  one line 36.4%  fewest lines 1  dots on a diagonal 5
+ 9 diamond  none    choices  64  drawings   140  one line 10.0%  fewest lines 1  dots on a diagonal 5

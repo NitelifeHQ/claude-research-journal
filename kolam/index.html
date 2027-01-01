@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gone by Evening</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;align-items:center;background:#1b1714;color:#efe6d8;font:17px/1.5 Georgia,serif}
+canvas{display:block;width:min(100vw,calc(100vh - 150px));height:min(100vw,calc(100vh - 150px));touch-action:manipulation}
+#foot{width:min(94vw,640px);padding:10px 0 14px;text-align:center}
+#say{min-height:1.5em;margin:0 0 6px}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;font-size:15px}
+input[type=range]{flex:1;min-width:120px;height:32px;accent-color:#d8b98a}
+button{font:inherit;color:inherit;background:#3a3029;border:1px solid #6d5b4b;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
+output{min-width:4.6em;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A line drawing in rice flour on the ground, which wears away during the day"></canvas>
+<div id="foot">
+<p id="say" aria-live="polite"></p>
+<div class="row"><output id="t"></output><input id="s" type="range" min="0" max="1439" step="1" aria-label="Hour of the day in Chennai"><button id="now">Now</button></div>
+</div>
+<script id="core">
+// Everything in this block is plain arithmetic, so check.js can run it without a browser.
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// Dots: a square of n by n, or a diamond 1,3,5..n..5,3,1.
+function dots(n,shape){const h=(n-1)/2,D=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(shape==='square'||Math.abs(x-h)+Math.abs(y-h)<=h+1e-9)D.push([x-h,y-h]);return D}
+const key=(x,y)=>x+','+y, DX=[1,0,-1,0], DY=[0,1,0,-1];
+// Neighbouring dots are either joined by a crossing of the line halfway between them, or not.
+// Pairs that the symmetry carries into each other are decided together.
+function orbits(D,sym){
+  // 'turn': a quarter turn leaves it unchanged. 'fold': so do the upright and the level mirror.
+  // 'mirror': all four mirrors, the slanting ones too. See the README for why that one can't be a single line.
+  const M={turn:[p=>[-p[1]||0,p[0]]],fold:[p=>[-p[0]||0,p[1]],p=>[p[0],-p[1]||0]],mirror:[p=>[-p[0]||0,p[1]],p=>[p[1],p[0]]]}[sym];
+  const S=new Set(D.map(d=>key(d[0],d[1]))),seen=new Set(),out=[];
+  for(const [x,y] of D)for(const k of [0,1]){
+    if(!S.has(key(x+DX[k],y+DY[k])))continue;
+    const q=[[x+DX[k]/2,y+DY[k]/2]],orb=[];
+    while(q.length){const p=q.pop(),w=key(p[0],p[1]);if(seen.has(w))continue;seen.add(w);orb.push(w);for(const f of M)q.push(f(p))}
+    if(orb.length)out.push(orb);
+  }
+  return out;
+}
+const sides=(C,d)=>[0,1,2,3].map(k=>C.has(key(d[0]+DX[k]/2,d[1]+DY[k]/2)));
+function connected(D,C){
+  const S=new Set([key(D[0][0],D[0][1])]),q=[D[0]];
+  while(q.length){const d=q.pop(),s=sides(C,d);for(let k=0;k<4;k++)if(s[k]){const e=[d[0]+DX[k],d[1]+DY[k]],w=key(e[0],e[1]);if(!S.has(w)){S.add(w);q.push(e)}}}
+  return S.size===D.length;
+}
+// Follow the line. It goes round a dot one way, and after each crossing round the next dot the other way.
+function trace(D,C){
+  const used=new Set(),lines=[];
+  for(const d0 of D){
+    const s0=sides(C,d0);
+    if(!s0.some(Boolean)){lines.push([{d:d0,from:0,to:4,turn:1}]);continue}
+    for(let k0=0;k0<4;k0++)for(const t0 of [1,-1]){
+      if(!s0[k0])continue;
+      let d=d0,k=k0,t=t0;const line=[];
+      while(!used.has(key(d[0],d[1])+k+t)){
+        used.add(key(d[0],d[1])+k+t);
+        const s=sides(C,d);let j=1;while(!s[(k+t*j+8)%4])j++;
+        const to=(k+t*j+8)%4;
+        used.add(key(d[0],d[1])+to+(-t)); // the same piece walked backwards
+        line.push({d,from:k,to,turn:t,steps:j});
+        d=[d[0]+DX[to],d[1]+DY[to]];k=(to+2)%4;t=-t;
+      }
+      if(line.length)lines.push(line);
+    }
+  }
+  return lines;
+}
+// Turn the walk into points, evenly spaced, with cubic curves.
+function points(line,gap){
+  const P=[],R=0.34,Q=Math.SQRT1_2;
+  for(const a of line){
+    const [cx,cy]=a.d,N=[];
+    if(a.to===4){for(let i=0;i<=40;i++)P.push([cx+.22*Math.cos(i*Math.PI/20),cy+.22*Math.sin(i*Math.PI/20)]);continue}
+    const tan=(k,t)=>[-DY[k]*t,DX[k]*t];
+    const u=tan(a.from,a.turn),v=tan(a.to,a.turn);
+    N.push([cx+DX[a.from]/2,cy+DY[a.from]/2,(u[0]-DX[a.from])*Q,(u[1]-DY[a.from])*Q]);
+    for(let j=1;j<a.steps;j++){const k=(a.from+a.turn*j+8)%4,w=tan(k,a.turn);N.push([cx+DX[k]*R,cy+DY[k]*R,w[0],w[1]])}
+    N.push([cx+DX[a.to]/2,cy+DY[a.to]/2,(v[0]+DX[a.to])*Q,(v[1]+DY[a.to])*Q]);
+    for(let i=0;i+1<N.length;i++){
+      const A=N[i],B=N[i+1],L=Math.hypot(B[0]-A[0],B[1]-A[1])*1.15;
+      for(let s=0;s<16;s++){const t=s/16,t2=t*t,t3=t2*t,h1=2*t3-3*t2+1,h2=t3-2*t2+t,h3=3*t2-2*t3,h4=t3-t2;
+        P.push([h1*A[0]+h2*L*A[2]+h3*B[0]+h4*L*B[2],h1*A[1]+h2*L*A[3]+h3*B[1]+h4*L*B[3]])}
+    }
+  }
+  P.push(P[0]);
+  const out=[];let left=0;
+  for(let i=0;i+1<P.length;i++){const A=P[i],B=P[i+1],L=Math.hypot(B[0]-A[0],B[1]-A[1]);let s=left;
+    while(s<L){out.push([A[0]+(B[0]-A[0])*s/L,A[1]+(B[1]-A[1])*s/L]);s+=gap}left=s-L}
+  return out;
+}
+// The drawing for a day. day = days since January 1, 1970, in Chennai.
+function design(day){
+  const r=rng(day*2654435761%4294967296);for(let i=0;i<5;i++)r();
+  if(r()<1/40)return null; // some mornings there is nothing at the door
+  const kind=[[5,'square'],[7,'diamond'],[9,'diamond'],[7,'square']][Math.floor(r()*4)];
+  const sym=r()<.5?'fold':'turn',D=dots(kind[0],kind[1]),O=orbits(D,sym);
+  for(let tries=1;tries<200000;tries++){
+    const p=.45+.4*r(),C=new Set();for(const o of O)if(r()<p)for(const e of o)C.add(e);
+    if(!connected(D,C))continue;
+    const L=trace(D,C);if(L.length===1)return{n:kind[0],shape:kind[1],sym,D,C,line:L[0],tries};
+  }
+  throw new Error('no single line found for day '+day);
+}
+const T={wash:292,dots:300,line:306,done:330};            // minutes after midnight
+// What happens to it: feet that scuff, and ants. All fixed by the day.
+function happenings(day,n){
+  const r=rng(day*7919+17),F=[],half=n/2+.3;
+  for(let w=0;w<46;w++){ // people crossing, more in the morning and toward evening
+    const u=r(),t=u<.45?345+r()*200:u<.65?545+r()*420:965+r()*330,side=r()<.5?-1:1,x0=(r()-.5)*2*half*.9,sl=(r()-.5)*.5,y0=-half-1.5*r();
+    for(let y=y0,i=0;y<half;y+=1.5,i++)F.push({t:t+i*.02,x:x0+sl*y+(i%2?.24:-.24),y:y*side,a:Math.atan2(side,sl*side),g:r()})
+  }
+  return F.sort((a,b)=>a.t-b.t);
+}
+// Grains of flour at minute m. Each is [x, y, strength].
+function grains(day,m,gap){
+  const g=design(day);if(!g)return{g:null,G:[],P:[]};
+  const P=points(g.line,gap),r=rng(day+99),F=happenings(day,g.n).filter(f=>f.t<=m),G=[];
+  const upto=m>=T.done?P.length:m<T.line?0:Math.floor(P.length*(m-T.line)/(T.done-T.line));
+  for(let i=0;i<P.length;i++){
+    const a=r(),b=r(),c=r(),e=r(),s=r();
+    if(i>=upto)continue;
+    if(350+1500*e<m)continue; // carried off by an ant
+    let x=P[i][0]+(a-.5)*.075,y=P[i][1]+(b-.5)*.075,k=1;
+    for(const f of F){
+      const dx=x-f.x,dy=y-f.y,ca=Math.cos(f.a),sa=Math.sin(f.a),u=(dx*ca+dy*sa)/.42,v=(-dx*sa+dy*ca)/.17;
+      if(u*u+v*v<1){k*=.72;const q=.05+.22*((s*7+f.g)%1);x+=ca*q+(c-.5)*.1;y+=sa*q+(a-.5)*.1}
+    }
+    if(k>.08+.2*c)G.push([x,y,k]);
+  }
+  return{g,G,P,upto};
+}
+if(typeof module!=='undefined')module.exports={rng,dots,orbits,connected,trace,points,design,grains,happenings,T};
+</script>
+<script>
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),sl=document.getElementById('s'),say=document.getElementById('say'),out=document.getElementById('t');
+let live=true,last='';
+const chennai=()=>{const ms=Date.now()+19800000;return{day:Math.floor(ms/864e5),m:ms%864e5/6e4}};
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=a=>'rgb('+a.map(Math.round)+')';
+function ground(m){ // night, dawn, day, dusk. The seasons are left out.
+  const K=[[0,[38,33,34]],[290,[40,35,37]],[345,[88,70,64]],[420,[150,112,84]],[720,[171,130,97]],[1020,[152,110,80]],[1110,[86,64,60]],[1200,[42,36,37]],[1440,[38,33,34]]];
+  let i=0;while(K[i+1][0]<m)i++;return mix(K[i][1],K[i+1][1],(m-K[i][0])/(K[i+1][0]-K[i][0]));
+}
+function words(m,none){
+  if(none)return m<T.wash?'Dark.':'Nothing at this door today. Somebody should go and ask.';
+  if(m<T.wash)return'What is left of yesterday.';
+  if(m<T.dots)return'She has thrown water on the ground.';
+  if(m<T.line)return'First the dots.';
+  if(m<T.done)return'Then one line.';
+  if(m<352)return'Finished. Nobody has seen it yet.';
+  if(m<420)return'The first feet.';
+  if(m<720)return'The ants have found it.';
+  if(m<1020)return'Nobody walks round it. You are not meant to.';
+  if(m<1200)return'People coming home.';
+  return'Tomorrow there will be another.';
+}
+function draw(){
+  const now=chennai();let m=live?now.m:+sl.value,day=now.day;
+  if(live)sl.value=Math.floor(m);
+  const tag=day+'|'+(m>=T.wash&&m<T.done?m.toFixed(2):Math.floor(m))+'|'+innerWidth+'x'+innerHeight;
+  if(tag===last)return;last=tag;
+  const px=Math.round(cv.clientWidth*(devicePixelRatio||1));if(cv.width!==px){cv.width=cv.height=px}
+  const old=m<T.wash,d=old?day-1:day,mm=old?m+1440:m,wet=!old&&m<T.done+60?1-Math.max(0,m-T.done)/60:0;
+  const bg=ground(m),K=grains(d,mm,.008),none=!design(day)&&!old;
+  cx.fillStyle=rgb(mix(bg,[24,21,24],.45*(none?0:wet)));cx.fillRect(0,0,px,px);
+  const sp=rng(5);for(let i=0;i<2600;i++){cx.fillStyle=sp()<.5?'rgba(255,235,205,.05)':'rgba(0,0,0,.09)';const z=1+sp()*px/420;cx.fillRect(sp()*px,sp()*px,z,z)}
+  if(K.g){
+    const u=px/(K.g.n+1.6),X=x=>px/2+x*u,z=Math.max(1,u*.023);
+    const light=mix([176,178,192],[255,252,244],Math.min(1,Math.max(0,(m-300)/120))*(m>1080?Math.max(.25,1-(m-1080)/150):1));
+    if(mm>=T.dots){const shown=mm>=T.line?K.g.D.length:Math.ceil(K.g.D.length*(mm-T.dots)/(T.line-T.dots)),wear=Math.max(.12,1-Math.max(0,mm-345)/1000);
+      cx.fillStyle=rgb(light);cx.globalAlpha=wear*.9;for(let i=0;i<shown;i++){cx.beginPath();cx.arc(X(K.g.D[i][0]),X(K.g.D[i][1]),u*.045,0,7);cx.fill()}}
+    cx.fillStyle=rgb(light);for(const q of K.G){cx.globalAlpha=.3+.6*q[2];cx.fillRect(X(q[0])-z/2,X(q[1])-z/2,z,z)}
+    cx.globalAlpha=1;
+    if(mm>420&&mm<1110&&K.G.length>50){ // ants, along what is left of the line
+      const r=rng(Math.floor(mm/2)+d);for(let i=0;i<26;i++){const q=K.G[Math.floor(r()*K.G.length)],a=r()*6.3,x=X(q[0]),y=X(q[1]),s=u*.022;
+        cx.fillStyle='#2a0f08';for(const o of [-1.5,0,1.6]){cx.beginPath();cx.arc(x+Math.cos(a)*o*s,y+Math.sin(a)*o*s,s*(o?.75:.5),0,7);cx.fill()}
+        if(r()<.6){cx.fillStyle='#fffaf0';cx.fillRect(x+Math.cos(a)*2.8*s,y+Math.sin(a)*2.8*s,s,s)}}}
+  }
+  const h=Math.floor(m/60),mi=String(Math.floor(m%60)).padStart(2,'0');
+  out.textContent=(h%12||12)+':'+mi+(h<12?' a.m.':' p.m.');
+  const w=words(m,none)+(live?' It is now this time in Chennai.':'');if(say.textContent!==w)say.textContent=w;
+}
+sl.addEventListener('input',()=>{live=false;draw()});
+document.getElementById('now').addEventListener('click',()=>{live=true;last='';draw()});
+addEventListener('resize',draw);
+draw();setInterval(draw,1000);
+</script>
+</body>
+</html>
