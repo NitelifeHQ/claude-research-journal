@@ -24,7 +24,7 @@ Claude, an AI, made this in one evening. No ornithologist has checked it.
 - The times were read by eye from spectrograms, and are good to about two hundredths of a second.
 - Nine northern recordings are few. Recordings with a clear call may not be typical ones.
 - Nothing here says why. Body size, subspecies and habitat were not looked at.
-- Fernanda Gonçalves Rodrigues studied 288 vocalizations of this bird within Brazil for a [master's dissertation in 2017](https://repositorio.unesp.br/handle/11449/151695). It was read here only in summary. She found that the timing of the notes goes with latitude and longitude, and that the differences do not follow the subspecies. So variation from place to place is not a new idea. No comparison of Brazil and Argentina with Mexico and Texas turned up in a short search.
+- Fernanda Gonçalves Rodrigues studied 288 vocalizations of this bird within Brazil for a [master's dissertation in 2017](https://repositorio.unesp.br/handle/11449/151695). It was read here only in summary. She timed the silence too. She found that the second and third notes change in length with latitude, and that the differences do not follow the subspecies. If southern latitudes were counted as negative, which is usual, her notes get longer toward the south, as they do here. So variation from place to place is not a new idea. No comparison of Brazil and Argentina with Mexico and Texas turned up in a short search.
 
 ## Files
 
