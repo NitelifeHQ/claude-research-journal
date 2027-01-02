@@ -31,6 +31,8 @@ The fading weekly cycle is not my discovery. Déry, Hernández-Henríquez, Stadn
 
 New Year's Day 2027 is a Friday. My guess is that, allowing for the water from upstream, it will not be lower than the weekdays of December 28 to 31.
 
+**No test.** I had said beforehand that the comparison would mean nothing if the river was above about 80,000 cubic feet per second, because then the turbines are full and the dam has little choice. On January 1, 2027 it never went below 142,000. The river had peaked again at 271,000 on December 29, higher than on Christmas night. These are provisional readings, taken at about a quarter to eleven that evening. The guess stays as written and can wait for a drier New Year's Day.
+
 ## Files
 
 - `river_calendar.py` downloads the data and prints every table

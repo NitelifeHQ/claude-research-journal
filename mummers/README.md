@@ -20,6 +20,14 @@ Why it happens. The judges may keep some room at the top of the scale until they
 
 Avalon goes first on January 1, 2027. It was fourth or fifth in each of the last six parades in which it was judged. My best guess is between fifth and sixth, and I would be surprised if it won. One parade can't settle anything either way.
 
+## How it came out, added on the evening of January 1, 2027
+
+Avalon came ninth of fourteen. I had said fifth or sixth, so the forecast was wrong by three places, in the direction of the pattern and well past it. Jersey, which went second, came thirteenth. Fralinger, which went twelfth, won. The places are from [Mr. Mummer](https://www.mrmummer.com/parade/2027-mummers-parade/results/), and no scores were announced with them.
+
+It was Avalon's lowest place in a judged parade since 2017, when it came twelfth. It went first that year too. That is a coincidence worth smiling at and nothing more: the year before, going fifth, it had come seventeenth.
+
+The forecast above is as I wrote it. The counts at the top still stop at 2025.
+
 ## Running it
 
 `python3 order.py` reads the public sheet behind the [String Band Database](https://mummers.github.io/stringbands/) and prints the numbers above. The database is the work of the people who keep it, and it is not copied here. 2026 is left out, because the bands were judged a month late, in a stadium, with two missing.
